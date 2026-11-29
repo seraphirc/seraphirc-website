@@ -35,6 +35,12 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="The SeraphIRC wing-sweep mark on a night-navy ground">
+    <meta property="og:image" content="https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png">
+    <meta property="og:image:secure_url" content="https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1681">
+    <meta property="og:image:height" content="1070">
+    <meta property="og:image:alt" content="The SeraphIRC desktop client connected to Libera through Soju, showing the network sidebar, chat, and user list">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SeraphIRC - A modern desktop and mobile IRC client">
     <meta
@@ -49,6 +55,43 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://www.seraphirc.chat/#organization",
+            "name": "SeraphIRC",
+            "url": "https://www.seraphirc.chat/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://www.seraphirc.chat/#logo",
+              "url": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
+              "contentUrl": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
+              "width": 512,
+              "height": 512,
+              "caption": "SeraphIRC logo"
+            },
+            "image": { "@id": "https://www.seraphirc.chat/#logo" },
+            "sameAs": [
+              "https://github.com/seraphirc",
+              "https://apps.apple.com/us/app/seraphirc/id6787119413",
+              "https://buymeacoffee.com/seraphirc"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.seraphirc.chat/#website",
+            "name": "SeraphIRC",
+            "url": "https://www.seraphirc.chat/",
+            "publisher": { "@id": "https://www.seraphirc.chat/#organization" }
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://www.seraphirc.chat/#desktop-screenshot",
+            "url": "https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png",
+            "contentUrl": "https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png",
+            "width": 1681,
+            "height": 1070,
+            "caption": "The SeraphIRC desktop client connected to Libera through Soju"
+          },
+          {
             "@type": "SoftwareApplication",
             "@id": "https://www.seraphirc.chat/#desktop",
             "name": "SeraphIRC for Desktop",
@@ -57,8 +100,12 @@
             "description": "SeraphIRC is an IRC client for Windows, macOS and Linux, with Soju and ZNC bouncer support, IRCv3 capability negotiation, and locally stored history.",
             "url": "https://www.seraphirc.chat/",
             "downloadUrl": "https://github.com/seraphirc/seraphirc-download/releases/latest",
-            "image": "https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png",
-            "screenshot": "https://www.seraphirc.chat/assets/demo/seraphirc-demo-poster.jpg",
+            "publisher": { "@id": "https://www.seraphirc.chat/#organization" },
+            "image": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
+            "screenshot": [
+              { "@id": "https://www.seraphirc.chat/#desktop-screenshot" },
+              "https://www.seraphirc.chat/assets/demo/seraphirc-demo-poster.jpg"
+            ],
             "license": "Proprietary",
             "offers": {
               "@type": "Offer",
@@ -75,7 +122,8 @@
             "description": "SeraphIRC is an IRC client for iPhone and iPad, with Soju and ZNC bouncer support, IRCv3 capability negotiation, and locally stored history.",
             "url": "https://www.seraphirc.chat/",
             "downloadUrl": "https://apps.apple.com/us/app/seraphirc/id6787119413",
-            "image": "https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png",
+            "publisher": { "@id": "https://www.seraphirc.chat/#organization" },
+            "image": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
             "screenshot": "https://www.seraphirc.chat/assets/demo/seraphirc-mobile-demo-poster.jpg",
             "license": "Proprietary",
             "offers": {

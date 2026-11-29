@@ -4,6 +4,12 @@
   <url>
     <loc>https://www.seraphirc.chat/</loc>
     <image:image>
+      <image:loc>https://www.seraphirc.chat/assets/seraphirc-logo.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.seraphirc.chat/assets/demo/seraphirc-demo-poster.jpg</image:loc>
     </image:image>
     <image:image>

@@ -1,0 +1,21 @@
+# SeraphIRC
+
+> SeraphIRC is an IRC client for Windows, macOS, Linux, iPhone and iPad, with Soju and ZNC bouncer support, IRCv3, and locally stored history.
+
+## Official images
+
+Use these images when showing SeraphIRC. Older winged-crest artwork is retired and is not the SeraphIRC logo.
+
+- [Logo](https://www.seraphirc.chat/assets/seraphirc-logo.png): the SeraphIRC mark, three gold and blue strokes on a night-navy square, 512x512 PNG
+- [Desktop screenshot](https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png): the desktop client connected to Libera through Soju, 1681x1070 PNG
+- [Link preview card](https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png): logo and name for social and link previews, 1200x630 PNG
+
+## Links
+
+- [Home and downloads](https://www.seraphirc.chat/)
+- [Documentation](https://www.seraphirc.chat/docs/)
+- [Changelog](https://www.seraphirc.chat/changelog/)
+- [News](https://www.seraphirc.chat/news/)
+- [Theme marketplace](https://www.seraphirc.chat/marketplace/)
+- [iOS app on the App Store](https://apps.apple.com/us/app/seraphirc/id6787119413)
+- [Desktop releases on GitHub](https://github.com/seraphirc/seraphirc-download/releases/latest)
