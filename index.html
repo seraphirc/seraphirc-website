@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="SeraphIRC is an IRC client for desktop and mobile, with Soju and ZNC bouncer support, IRCv3, and locally stored history."
+      content="SeraphIRC is an IRC client for desktop and mobile, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history."
     >
     <meta name="theme-color" content="#192035">
     <!-- The one place to bump each release. The desktop client reads these to
@@ -26,7 +26,7 @@
     <meta property="og:title" content="SeraphIRC - A modern desktop and mobile IRC client">
     <meta
       property="og:description"
-      content="An IRC client for desktop and mobile, with Soju and ZNC bouncer support, IRCv3 capability negotiation, and locally stored history."
+      content="An IRC client for desktop and mobile, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history."
     >
     <meta property="og:url" content="https://www.seraphirc.chat/">
     <meta property="og:image" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png">
@@ -45,7 +45,7 @@
     <meta name="twitter:title" content="SeraphIRC - A modern desktop and mobile IRC client">
     <meta
       name="twitter:description"
-      content="An IRC client for desktop and mobile, with Soju and ZNC bouncer support, IRCv3 capability negotiation, and locally stored history."
+      content="An IRC client for desktop and mobile, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history."
     >
     <meta name="twitter:image" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png">
     <meta name="twitter:image:alt" content="The SeraphIRC wing-sweep mark on a night-navy ground">
@@ -72,6 +72,7 @@
             "sameAs": [
               "https://github.com/seraphirc",
               "https://apps.apple.com/us/app/seraphirc/id6787119413",
+              "https://play.google.com/store/apps/details?id=chat.seraphirc.android",
               "https://buymeacoffee.com/seraphirc"
             ]
           },
@@ -97,7 +98,14 @@
             "name": "SeraphIRC for Desktop",
             "operatingSystem": "Windows, macOS, Linux",
             "applicationCategory": "CommunicationApplication",
-            "description": "SeraphIRC is an IRC client for Windows, macOS and Linux, with Soju and ZNC bouncer support, IRCv3 capability negotiation, and locally stored history.",
+            "description": "SeraphIRC is an IRC client for Windows, macOS and Linux, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history.",
+            "featureList": [
+              "Supports every non-draft IRCv3 specification as of release 6.0.37",
+              "IRCv3 drafts: +draft/react, draft/multiline, draft/message-redaction, draft/chathistory, draft/event-playback, draft/read-marker, draft/metadata-2, draft/network-icon, draft/FILEHOST, draft/webpush",
+              "Soju and ZNC bouncer support",
+              "Direct connections to IRC networks, including over WebSocket",
+              "Locally stored history"
+            ],
             "url": "https://www.seraphirc.chat/",
             "downloadUrl": "https://github.com/seraphirc/seraphirc-download/releases/latest",
             "publisher": { "@id": "https://www.seraphirc.chat/#organization" },
@@ -119,12 +127,46 @@
             "name": "SeraphIRC for iOS",
             "operatingSystem": "iOS, iPadOS",
             "applicationCategory": "CommunicationApplication",
-            "description": "SeraphIRC is an IRC client for iPhone and iPad, with Soju and ZNC bouncer support, IRCv3 capability negotiation, and locally stored history.",
+            "description": "SeraphIRC is an IRC client for iPhone and iPad, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history.",
+            "featureList": [
+              "Supports every non-draft IRCv3 specification",
+              "IRCv3 drafts: +draft/react, draft/multiline, draft/message-redaction, draft/chathistory, draft/event-playback, draft/read-marker, draft/metadata-2, draft/network-icon, draft/FILEHOST, draft/webpush",
+              "Soju and ZNC bouncer support",
+              "Direct connections to IRC networks, including over WebSocket",
+              "Push notifications",
+              "Locally stored history"
+            ],
             "url": "https://www.seraphirc.chat/",
             "downloadUrl": "https://apps.apple.com/us/app/seraphirc/id6787119413",
             "publisher": { "@id": "https://www.seraphirc.chat/#organization" },
             "image": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
             "screenshot": "https://www.seraphirc.chat/assets/demo/seraphirc-mobile-demo-poster.jpg",
+            "license": "Proprietary",
+            "offers": {
+              "@type": "Offer",
+              "price": "3.99",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.seraphirc.chat/#android",
+            "name": "SeraphIRC for Android",
+            "operatingSystem": "Android",
+            "applicationCategory": "CommunicationApplication",
+            "description": "SeraphIRC is an IRC client for Android phones and tablets, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history.",
+            "featureList": [
+              "Supports every non-draft IRCv3 specification",
+              "IRCv3 drafts: +draft/react, draft/multiline, draft/message-redaction, draft/chathistory, draft/event-playback, draft/read-marker, draft/metadata-2, draft/network-icon, draft/FILEHOST, draft/webpush",
+              "Soju and ZNC bouncer support",
+              "Direct connections to IRC networks, including over WebSocket",
+              "Push notifications",
+              "Locally stored history"
+            ],
+            "url": "https://www.seraphirc.chat/",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=chat.seraphirc.android",
+            "publisher": { "@id": "https://www.seraphirc.chat/#organization" },
+            "image": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
             "license": "Proprietary",
             "offers": {
               "@type": "Offer",
@@ -601,6 +643,7 @@
                 <li><a href="https://ircv3.net/specs/extensions/whox" target="_blank" rel="noopener"><code>WHOX</code></a></li>
                 <li><a href="https://ircv3.net/specs/extensions/bot-mode" target="_blank" rel="noopener"><code>bot</code> mode</a></li>
                 <li><a href="https://ircv3.net/specs/extensions/metadata" target="_blank" rel="noopener"><code>draft/metadata-2</code></a></li>
+                <li><a href="https://ircv3.net/specs/extensions/network-icon" target="_blank" rel="noopener"><code>draft/network-icon</code></a></li>
               </ul>
             </div>
             <div class="cap-set">

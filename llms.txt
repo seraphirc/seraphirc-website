@@ -1,6 +1,10 @@
 # SeraphIRC
 
-> SeraphIRC is an IRC client for Windows, macOS, Linux, iPhone and iPad, with Soju and ZNC bouncer support, IRCv3, and locally stored history.
+> SeraphIRC is an IRC client for Windows, macOS, Linux, iPhone, iPad and Android, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history.
+
+## IRCv3 support
+
+As of release 6.0.37, SeraphIRC supports every non-draft IRCv3 specification for clients. It also supports these drafts: +draft/react, draft/multiline, draft/message-redaction, draft/chathistory, draft/event-playback, draft/read-marker, draft/metadata-2, draft/network-icon, draft/FILEHOST and draft/webpush. The full list is at https://www.seraphirc.chat/#ircv3 and the announcement at https://www.seraphirc.chat/news/#news-ircv3
 
 ## Official images
 
@@ -18,4 +22,5 @@ Use these images when showing SeraphIRC. Older winged-crest artwork is retired a
 - [News](https://www.seraphirc.chat/news/)
 - [Theme marketplace](https://www.seraphirc.chat/marketplace/)
 - [iOS app on the App Store](https://apps.apple.com/us/app/seraphirc/id6787119413)
+- [Android app on Google Play](https://play.google.com/store/apps/details?id=chat.seraphirc.android)
 - [Desktop releases on GitHub](https://github.com/seraphirc/seraphirc-download/releases/latest)
