@@ -222,6 +222,11 @@
               <ul class="pagelist">
                 <li><a href="#bouncer-profiles">Bouncer Profiles</a></li>
                 <li><a href="#dcc-transfers">DCC Transfers</a></li>
+                <li><a href="#proxy">Proxy</a>
+                  <ul class="subpages">
+                    <li><a href="#libera-tor">Libera.Chat over Tor</a></li>
+                  </ul>
+                </li>
                 <li><a href="#seraph-transfer">Seraph Transfer &amp; Chat</a></li>
                 <li><a href="#uploads">Uploads</a></li>
               </ul>
@@ -2563,6 +2568,142 @@ server/Libera/server.log</code></pre>
               Accept or Decline. Each of you sees the other's IP address. The chat is
               not encrypted unless you set a <a href="#cmd-setkey">FiSH key</a> for
               it or for the nick.
+            </p>
+          </article>
+
+          <article class="docs-pane" id="proxy" data-pane>
+            <p class="pane-kicker">Network</p>
+            <h2>Proxy</h2>
+            <p class="pane-lead">
+              Connect through a SOCKS5 proxy or Tor so a network sees the proxy's
+              address instead of yours. The default is set at
+              <code>Settings &gt; Network &gt; Proxy</code>.
+            </p>
+
+            <div class="docs-note">
+              Proxy support is in the desktop app.
+            </div>
+
+            <h3>Setting a default</h3>
+            <p>
+              Turn on <strong>Proxy</strong> and fill in <strong>SOCKS5 host</strong>
+              and <strong>Port</strong>. Then press <strong>Save</strong>. The
+              username and password are optional. Connections pick it up the next
+              time they connect.
+            </p>
+
+            <h3>One network or bouncer</h3>
+            <p>
+              Every network has a <strong>Proxy</strong> section in the Network
+              Manager. Bouncer profiles have one too. It covers every network on
+              that bouncer.
+            </p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Choice</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Default</th><td>Follows <code>Settings &gt; Network &gt; Proxy</code>.</td></tr>
+                  <tr><th scope="row">No proxy</th><td>Connects directly even when a default proxy is set.</td></tr>
+                  <tr><th scope="row">Custom proxy</th><td>A SOCKS5 proxy for this network or bouncer only.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>What goes through it</h3>
+            <p>
+              The connection and its link previews, images, avatars and uploads. GIF
+              search and ImgBB uploads use the default proxy. YouTube links open in
+              your browser instead of playing in the app.
+            </p>
+            <p>
+              The connection fails if the proxy can't be reached. SeraphIRC never
+              falls back to a direct connection. Connection health shows which proxy
+              a network is using.
+            </p>
+            <p>
+              <a href="#dcc-transfers">DCC</a> and
+              <a href="#seraph-transfer">Seraph Transfer</a> connect straight to the
+              other person and show them your IP address. SeraphIRC asks before
+              starting one on a network that uses a proxy.
+            </p>
+
+            <h3>Proxy DNS requests</h3>
+            <p>
+              On by default. The proxy looks up server and website names so your own
+              DNS server never sees them.
+            </p>
+            <p>
+              Turn it off and names are looked up on your computer first. That works
+              but your DNS server sees every server and site you reach.
+            </p>
+
+            <h3>Tor</h3>
+            <p>
+              Running Tor on your computer? The <strong>Tor service (9050)</strong>
+              and <strong>Tor Browser (9150)</strong> buttons under the host field
+              fill in the address for you. Keep the browser open if you use Tor
+              Browser. Closing it drops your connections.
+            </p>
+            <p>
+              To reach an onion service put its <code>.onion</code> address in as
+              the server. Onion addresses need Proxy DNS requests on. Turn on
+              <strong>Allow certificate errors</strong> for that network if the
+              server's certificate doesn't match the address.
+            </p>
+            <p>
+              Connecting through Tor can take a minute or so. Using Libera.Chat? See
+              <a href="#libera-tor">Libera.Chat over Tor</a>.
+            </p>
+          </article>
+
+          <article class="docs-pane" id="libera-tor" data-pane>
+            <p class="pane-kicker">Network</p>
+            <h2>Libera.Chat over Tor</h2>
+            <p class="pane-lead">
+              Libera.Chat takes connections from Tor but only with a certificate
+              login. Passwords are refused there.
+            </p>
+
+            <div class="docs-note">
+              <strong>Register your certificate before you use Tor.</strong> It can't
+              be registered over Tor. Already tried Tor first? Connect normally and
+              add it by hand with <code>/ns cert add &lt;fingerprint&gt;</code>.
+            </div>
+
+            <h3>Start on a normal connection</h3>
+            <p>
+              You need a Libera.Chat account that was created without Tor. Use one
+              network entry for all of this. Certificates are per network so a
+              second entry would have a different one.
+            </p>
+            <ol>
+              <li>Open the network in the Network Manager and turn on <strong>Present a client certificate</strong>. Leave SASL on Plain with your username and password. Save and connect.</li>
+              <li>Copy the SHA-512 fingerprint from <strong>Client Certificate</strong> and type <code>/ns cert add &lt;fingerprint&gt;</code>. <strong>Register with NickServ</strong> does the same thing.</li>
+              <li>Disconnect.</li>
+            </ol>
+
+            <h3>Then switch to Tor</h3>
+            <p>
+              Libera.Chat's onion service answers as
+              <code>palladium.libera.chat</code> so Tor has to be told where that
+              name goes. Add this line to your <code>torrc</code> and restart Tor.
+            </p>
+            <pre class="entry-examples"><code>MapAddress palladium.libera.chat libera75jm6of4wxpxt4aynol3xjmbtxgfyjpu34ss4d7r7q2v5zrpyd.onion</code></pre>
+            <p>Then edit the network.</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Server</th><td><code>palladium.libera.chat</code>, port <code>6697</code>, TLS on</td></tr>
+                  <tr><th scope="row">SASL type</th><td>External (certificate)</td></tr>
+                  <tr><th scope="row">Proxy</th><td>Custom proxy with Tor service (9050) or Tor Browser (9150)</td></tr>
+                  <tr><th scope="row">Proxy DNS requests</th><td>On. The <code>torrc</code> line only works on names.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Connect. You're on when <code>/whois</code> shows your host as
+              <code>gateway/tor-sasl/</code> and your account name.
             </p>
           </article>
 

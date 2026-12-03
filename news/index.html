@@ -95,6 +95,45 @@
           <h1 id="news-title">News</h1>
           <p>What's new in SeraphIRC.</p>
         </div>
+        <article class="post" id="news-proxy">
+          <h2>Connect through a proxy or Tor</h2>
+          <p class="post-meta"><time datetime="2026-12-03">Dec 3, 2026</time>, version 6.0.39</p>
+          <p>
+            SeraphIRC for desktop can now connect through a SOCKS5 proxy. That
+            includes Tor whether you run the Tor service or just keep Tor
+            Browser open.
+          </p>
+          <p>
+            <b>Set it once.</b> Pick a default in
+            <code>Settings &gt; Network &gt; Proxy</code> and your networks and
+            bouncers use it.
+          </p>
+          <p>
+            <b>Or mix it up.</b> Any network or bouncer can have its own proxy
+            or skip the proxy altogether.
+          </p>
+          <p>
+            <b>Using Tor?</b> Click Tor service or Tor Browser and the address
+            fills in for you.
+          </p>
+          <p>
+            <b>Previews too.</b> Link previews, images and uploads go through
+            the proxy with your connection. SeraphIRC won't quietly connect
+            without the proxy if it goes down.
+          </p>
+          <p>
+            <b>About DNS.</b> Some clients send your chat through the proxy but
+            still look up names on your own computer. We consider this a privacy
+            leak unless the user explicitly wants this behavior. SeraphIRC has
+            the proxy do the lookups and only does them locally if you choose
+            that.
+          </p>
+          <p>
+            On Libera.Chat? The docs walk you through getting on over Tor.
+          </p>
+          <p class="post-where"><a href="/docs/#proxy"><code>Docs &gt; Proxy</code></a></p>
+        </article>
+
         <article class="post" id="news-ircv3">
           <h2>Every non-draft IRCv3 spec, and then some</h2>
           <p class="post-meta"><time datetime="2026-11-30">Nov 30, 2026</time>, version 6.0.37</p>
