@@ -591,7 +591,7 @@
               the network.
             </p>
 
-            <h3>On-connect commands</h3>
+            <h3 id="on-connect-commands">On-connect commands</h3>
             <p>
               <strong>On-connect commands</strong> sits under Autojoin channels in the
               Network Manager and the wizard. Put one command per line and they run in
@@ -604,6 +604,10 @@
               composer. Commands are spaced a couple of seconds apart so a long list
               is not discarded as flooding, and anything the client refuses says so in
               the server window.
+            </p>
+            <p>
+              <a href="#send-guard">Send Guard</a> does not hold on-connect commands.
+              A login to a service is the usual one and nobody is there to confirm it.
             </p>
 
             <h3>Going up and down</h3>
@@ -1168,6 +1172,11 @@
               message on a faint band, so a long line is easy to follow. Off by
               default.
             </p>
+            <p id="layout-remove-divider">
+              <strong>Remove divider in chat transcript</strong> (Classic) takes out
+              the line between names and messages. Each message sits right after its
+              name, as in older IRC clients. Off by default.
+            </p>
             <p>
               <strong>Enhanced events, textures and colors</strong> (Modern) adds
               texture, a rail in each speaker's color, time dividers, and joins and
@@ -1191,7 +1200,7 @@
                   <tr id="layout-compact-treebar"><th scope="row">Compact treebar</th><td><code>off</code></td><td>Networks as a classic tree of folders. Click a network to open its server window. Its <strong>...</strong> button or a right-click opens its actions.</td></tr>
                   <tr id="layout-network-icons"><th scope="row">Network icons</th><td><code>on</code></td><td>The icon a network provides, beside its name. Off, every network shows the generic icon.</td></tr>
                   <tr><th scope="row">Userlist control panel</th><td><code>on</code></td><td>Action buttons under the member list. Click a name, then a button. Right-click a button to reassign it, add more, or remove it.</td></tr>
-                  <tr><th scope="row">Server latency graphs</th><td><code>on</code></td><td>Round trip time to the IRC server, in the sidebar. Hover for each sample and the minimum, average, and maximum.</td></tr>
+                  <tr><th scope="row">Server latency graphs</th><td><code>on</code></td><td>Round trip time to the IRC server, in the sidebar. Hover for each sample and the minimum, average, and maximum. Off, nothing is sent to measure it.</td></tr>
                   <tr><th scope="row">Show in the member list</th><td><code>off</code></td><td>Puts the latency graph in the member list as well.</td></tr>
                 </tbody>
               </table>
@@ -1200,6 +1209,21 @@
               The latency graph measures the IRC server even when you connect through
               a bouncer. It does not measure the bouncer.
             </div>
+            <p id="measure-server-latency">
+              To measure it SeraphIRC asks the server for its time every 30 seconds.
+              On some networks your other clients on the same bouncer show a server
+              time line each time. <strong>Measure server latency</strong> turns the
+              measuring off for one network or one bouncer:
+            </p>
+            <ul>
+              <li>A direct or ZNC network: <strong>Edit Network</strong>.</li>
+              <li>A soju network: its row in <strong>Manage Networks</strong> on the bouncer.</li>
+              <li>Every network on a bouncer: the <a href="#bouncer-profiles">bouncer profile</a>.</li>
+            </ul>
+            <p>
+              All three are on by default. A network is measured only when its own
+              switch, its bouncer's switch and Server latency graphs are all on.
+            </p>
             <p>
               To hide a panel, use the treebar and user list buttons in the toolbar,
               <strong>View &gt; Collapse Treebar</strong> (<code>Ctrl+T</code>), or
@@ -2017,7 +2041,9 @@ server/Libera/server.log</code></pre>
             <p>
               The client's own traffic is never held. Chat history requests,
               NickServ auto identify, bouncer probes, typing indicators, and protocol
-              verbs are not composed text and go straight out.
+              verbs are not composed text and go straight out. Scripts and a
+              network's <a href="#on-connect-commands">on-connect commands</a> are not held
+              either.
             </p>
           </article>
 
@@ -2446,6 +2472,7 @@ server/Libera/server.log</code></pre>
                   <tr><th scope="row">Use WebSocket</th><td>Soju and Custom IRC bouncer only. Connects over WebSocket instead, and the port default becomes 443 (80 without TLS).</td></tr>
                   <tr><th scope="row">WebSocket path</th><td>Shown while Use WebSocket is on. Leave it empty for the default: <code>/socket</code> on soju, <code>/</code> otherwise.</td></tr>
                   <tr><th scope="row">Allow certificate errors</th><td>For a bouncer whose certificate the system doesn't trust. See below.</td></tr>
+                  <tr><th scope="row">Measure server latency</th><td>On by default. Off, none of this bouncer's networks are <a href="#measure-server-latency">measured</a>.</td></tr>
                   <tr><th scope="row">Hosting and trust</th><td>Self hosted or third party. See below.</td></tr>
                   <tr><th scope="row">Username and Password</th><td>The password goes to the operating system credential store, never into the config file.</td></tr>
                   <tr><th scope="row">Notes</th><td>Free text for your own benefit.</td></tr>
