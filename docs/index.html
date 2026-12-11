@@ -1134,7 +1134,7 @@
             <h2>Layout</h2>
             <p class="pane-lead">
               Classic or Modern, the composer, favorites, the compact treebar, the
-              userlist control panel, and latency graphs.
+              userlist control panel, latency graphs, and Buffer Recall.
               <code>Settings &gt; Interface &gt; Layout</code>.
             </p>
 
@@ -1233,6 +1233,35 @@
             <p>
               Avatars are set under <a href="#metadata">IRCv3 Metadata</a>.
             </p>
+
+            <h3 id="buffer-recall">Buffer Recall</h3>
+            <p>
+              Hold <code>Ctrl</code> and press <code>Tab</code> to step through the
+              buffers you used last. Release <code>Ctrl</code> to open the one
+              highlighted. <code>Ctrl+Shift+Tab</code> steps back and
+              <code>Esc</code> cancels. It is <code>Ctrl</code> on macOS too.
+            </p>
+            <p>
+              <strong>Recent buffers</strong> sets how many it shows, from 2 to 10.
+              The default is 10.
+            </p>
+            <p>
+              Buffer Recall works alongside the
+              <a href="#hotkeys">Quick Switcher</a> and is not the same thing. The
+              Quick Switcher finds any buffer by name.
+            </p>
+            <p id="buffer-recall-gnome">
+              <strong>On GNOME</strong> picking a
+              <a href="#channels">detached window</a> can show an "is ready" notice
+              and leave the window behind. The
+              <a href="https://extensions.gnome.org/extension/6385/steal-my-focus-window/" target="_blank" rel="noopener">Steal my focus window</a>
+              extension fixes that. It changes this for every app. Download it for
+              your GNOME version and install it:
+            </p>
+            <pre class="entry-examples"><code>cd ~/Downloads
+gnome-extensions install steal-my-focus-window*.zip</code></pre>
+            <p>Log out and back in. Then turn it on:</p>
+            <pre class="entry-examples"><code>gnome-extensions enable steal-my-focus-window@steal-my-focus-window</code></pre>
           </article>
 
           <article class="docs-pane" id="alerts" data-pane>
@@ -1921,7 +1950,7 @@ server/Libera/server.log</code></pre>
                   <tr><th scope="row">Also send reactions as a message</th><td><code>off</code></td><td>Sends a visible line as well, so people without reactions see them.</td></tr>
                   <tr><th scope="row">Redaction visibility</th><td><code>off</code></td><td>Click a deleted message to see what it said. Off shows only the "Message deleted by" note.</td></tr>
                   <tr><th scope="row">Long-history scrolling</th><td><code>on</code></td><td>Keeps busy channels fast while you scroll up, and loads older lines from your logs and the bouncer. Off scrolls the way earlier versions did.</td></tr>
-                  <tr><th scope="row">Enable transcript glide</th><td><code>off</code></td><td>New lines slide in at the bottom instead of appearing at once. Skipped in very busy channels and when your system's reduce motion setting is on. If the transcript flickers or lags, turn it off.</td></tr>
+                  <tr><th scope="row">Enable transcript glide</th><td><code>on</code></td><td>New lines slide in at the bottom instead of appearing at once. Skipped in very busy channels and when your system's reduce motion setting is on. If the transcript flickers or lags, turn it off.</td></tr>
                   <tr><th scope="row">Joins, parts, quits and nick changes</th><td>Summarize</td><td>Show, Summarize, or Hide. Summarize folds a run into one line, such as "4 joined, 2 quit", that expands on click.</td></tr>
                 </tbody>
               </table>
@@ -5406,6 +5435,7 @@ server/Libera/server.log</code></pre>
                 <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr><th scope="row"><code>Ctrl+S</code></th><td>Open or close the Quick Switcher (Cmd+S on macOS, and Ctrl+K works too)</td></tr>
+                  <tr><th scope="row"><code>Ctrl+Tab</code></th><td>Step through the buffers you used last with <a href="#buffer-recall">Buffer Recall</a>. Release Ctrl to open the one highlighted. Ctrl+Shift+Tab steps back</td></tr>
                   <tr><th scope="row"><code>Ctrl+T</code></th><td>Collapse or expand the treebar</td></tr>
                   <tr><th scope="row"><code>Ctrl+N</code></th><td>Collapse or expand the member list in the current channel window</td></tr>
                   <tr><th scope="row"><code>Ctrl+&larr;</code> / <code>Ctrl+&rarr;</code></th><td>Switch the treebar between Networks and Bouncers view</td></tr>
