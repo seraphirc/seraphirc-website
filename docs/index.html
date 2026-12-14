@@ -870,16 +870,17 @@
             <p>
               A channel, query, or DCC chat can move out of the main window into one
               of its own. Click the <strong>Detach window</strong> button on its title
-              bar, or right click it in the treebar, its title bar, or its transcript
-              and choose <strong>Detach Window</strong>. Drag the new window anywhere on
+              bar, press <code>Ctrl+Shift+D</code> (<code>Cmd+Shift+D</code> on macOS),
+              or right click it in the treebar, its title bar, or its transcript and
+              choose <strong>Detach Window</strong>. Drag the new window anywhere on
               screen or onto another monitor.
             </p>
             <p>
               A detached conversation keeps its row in the treebar with a small
               window mark beside the name. Clicking the row brings its window to the
               front. To put it back, click <strong>Reattach window</strong> on its
-              title bar, choose <strong>Reattach Window</strong> from a right click
-              menu, or close the window.
+              title bar, press the same keys, choose <strong>Reattach Window</strong>
+              from a right click menu, or close the window.
             </p>
             <p>
               Clicking into a detached window marks it read, and its title bar lights
@@ -932,7 +933,8 @@
             <p>
               No bouncer is a normal way to use SeraphIRC. Connect straight to the
               network and everything behaves the way a classic client does. DCC is
-              available here, where a bouncer would rule it out.
+              available here. Behind a bouncer it stays off until you
+              <a href="#dcc-bouncers">allow it</a>.
             </p>
             <p>
               Long pastes and fast scripts go out at the pace the server allows, so
@@ -945,7 +947,7 @@
             <div class="docs-note">
               Behind a bouncer, the address other clients see belongs to the bouncer,
               not to you. That is why plain
-              <a href="#cmd-dcc"><code>/dcc</code></a> is unavailable there.
+              <a href="#cmd-dcc"><code>/dcc</code></a> is off there by default.
               <a href="#seraph-transfer">Seraph Transfer</a> solves that, and is a
               step up besides: the link is mutually authenticated and encrypted with
               TLS 1.3, and the file is checked against a hash on arrival, where DCC
@@ -986,7 +988,8 @@
             <p>
               <a href="#cmd-dcc"><code>/dcc</code></a> is the classic transfer,
               computer to computer with no server between. It needs a direct
-              connection, so it is unavailable through soju or ZNC. Incoming offers
+              connection, so it is off through soju or ZNC unless you
+              <a href="#dcc-bouncers">allow it</a>. Incoming offers
               also appear as cards in the window and in the transfers panel. DCC chat
               opens a direct conversation in its own window.
             </p>
@@ -1068,6 +1071,7 @@
                   <tr><th scope="row">Compact toolbar</th><td><code>off</code></td><td>Packs the toolbar into one dense row and shrinks the connection pill to a status light. Hover and click work as before.</td></tr>
                   <tr><th scope="row">Seamless maximize</th><td><code>on</code></td><td>A maximized window drops its title bar. The topic line shows the name and details the title bar carried.</td></tr>
                   <tr><th scope="row">Window opacity</th><td>100</td><td>50 to 100. Fades the window surface only, never the text.</td></tr>
+                  <tr><th scope="row">Detached window opacity</th><td>100</td><td>30 to 100. Lets what is behind a <a href="#channels">detached window</a> show through it. Presets for Sheer, Glassy, Subtle, and Solid.</td></tr>
                   <tr><th scope="row">Active network highlight</th><td>50</td><td>The outline on the active network in the treebar. Presets for None, Subtle, and Solid.</td></tr>
                   <tr><th scope="row">Topic bar highlight</th><td>50</td><td>The outline around a channel's topic bar. Presets for None, Subtle, and Solid.</td></tr>
                   <tr><th scope="row">Composer highlight</th><td>100</td><td>The outline around the message box while you type. Presets for None, Subtle, and Solid.</td></tr>
@@ -1227,7 +1231,7 @@
             <p>
               To hide a panel, use the treebar and user list buttons in the toolbar,
               <strong>View &gt; Collapse Treebar</strong> (<code>Ctrl+T</code>), or
-              <strong>View &gt; Collapse User List</strong> (<code>Ctrl+N</code>). The
+              <strong>View &gt; Collapse User List</strong> (<code>Ctrl+Shift+N</code>). The
               user list is folded per channel.
             </p>
             <p>
@@ -2551,11 +2555,11 @@ server/Libera/server.log</code></pre>
             </p>
 
             <div class="docs-note">
-              DCC needs a direct connection, so it is unavailable on networks that go
-              through a bouncer. If none of your networks are direct, the settings
-              page says so rather than letting you tune something that cannot run.
+              DCC needs a direct connection, so it is off on networks that go
+              through a bouncer unless you <a href="#dcc-bouncers">allow it</a>. If
+              none of your networks can use DCC, the settings page says so.
               <a href="#seraph-transfer">Seraph Transfer</a> is the option that works
-              from behind one.
+              from behind a bouncer with nothing to set up.
             </div>
 
             <div class="docs-note">
@@ -2572,6 +2576,19 @@ server/Libera/server.log</code></pre>
               Save received files to a directory of your choosing, with a Browse
               button. Left empty it uses the platform default.
             </p>
+
+            <h3 id="dcc-bouncers">Bouncer networks</h3>
+            <p>
+              <strong>Allow DCC transfer and chat on bouncer networks</strong> is
+              off by default. Turn it on to use DCC on networks that go through soju
+              or ZNC.
+            </p>
+            <div class="docs-note">
+              <strong>DCC shows your true IP address to the other person.</strong> A
+              bouncer hides your address from the network. A DCC transfer or chat
+              connects your computer straight to theirs. With some bouncer setups
+              DCC may be limited or may not work at all.
+            </div>
 
             <h3>Connections</h3>
             <div class="table-scroll">
@@ -5437,7 +5454,8 @@ server/Libera/server.log</code></pre>
                   <tr><th scope="row"><code>Ctrl+S</code></th><td>Open or close the Quick Switcher (Cmd+S on macOS, and Ctrl+K works too)</td></tr>
                   <tr><th scope="row"><code>Ctrl+Tab</code></th><td>Step through the buffers you used last with <a href="#buffer-recall">Buffer Recall</a>. Release Ctrl to open the one highlighted. Ctrl+Shift+Tab steps back</td></tr>
                   <tr><th scope="row"><code>Ctrl+T</code></th><td>Collapse or expand the treebar</td></tr>
-                  <tr><th scope="row"><code>Ctrl+N</code></th><td>Collapse or expand the member list in the current channel window</td></tr>
+                  <tr><th scope="row"><code>Ctrl+Shift+N</code></th><td>Collapse or expand the user list in the current channel window (Cmd+Shift+N on macOS, and Ctrl+N works too)</td></tr>
+                  <tr><th scope="row"><code>Ctrl+Shift+D</code></th><td><a href="#channels">Detach</a> the current channel, query, or DCC chat into its own window. In a detached window it puts it back (Cmd+Shift+D on macOS)</td></tr>
                   <tr><th scope="row"><code>Ctrl+&larr;</code> / <code>Ctrl+&rarr;</code></th><td>Switch the treebar between Networks and Bouncers view</td></tr>
                   <tr><th scope="row"><code>Ctrl+F</code></th><td>Find in the current window (Cmd+F on macOS)</td></tr>
                   <tr><th scope="row"><code>Ctrl+L</code></th><td>Open or close <a href="#log-search">Log Search</a> to search old messages across networks (Cmd+L on macOS)</td></tr>
