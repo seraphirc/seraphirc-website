@@ -207,6 +207,7 @@
                     <li><a href="#send-guard-exceptions">Exceptions</a></li>
                   </ul>
                 </li>
+                <li><a href="#show-in-active">Show in Active</a></li>
                 <li><a href="#encryption">Encrypted Messaging</a></li>
               </ul>
             </details>
@@ -2188,6 +2189,52 @@ server/Libera/server.log</code></pre>
               A per channel exception disables the credential checks too. If you only
               want to stop being asked about a prefix you use often, add a prefix
               exception instead.
+            </div>
+          </article>
+
+          <article class="docs-pane" id="show-in-active" data-pane>
+            <p class="pane-kicker">Chatting</p>
+            <h2>Show in Active</h2>
+            <p class="pane-lead">
+              Picks which messages show up in the window you're looking at instead of
+              the server window. The switches live in
+              <code>Settings &gt; Chatting &gt; Show in Active</code>.
+            </p>
+
+            <h3>The switches</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Switch</th><th>Covers</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">CTCP</th><td>CTCP requests and replies. Off by default.</td></tr>
+                  <tr><th scope="row">Invite</th><td>Channel invites. Off by default.</td></tr>
+                  <tr><th scope="row">Notice</th><td>Notices sent to you, and notices you send. On by default.</td></tr>
+                  <tr><th scope="row">Whois</th><td><code>/whois</code> results. On by default. Desktop only.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>What stays put</h3>
+            <p>
+              A notice sent to a channel stays in that channel. Server notices stay in
+              the server window.
+            </p>
+            <p>
+              A private window open with someone doesn't keep their notices. They still
+              come to the window you're looking at. Lines from a network you aren't
+              looking at, or that arrive while your phone is in the background, go to
+              your private window with that person if one is open, or else to the
+              server window.
+            </p>
+            <p>
+              A notice or CTCP reply that lands in a channel or private window is
+              marked <code>(private)</code> so it can't be mistaken for something said
+              in public.
+            </p>
+
+            <div class="docs-note">
+              On iPhone, iPad and Android, <code>/whois</code> still opens its own sheet,
+              so there is no Whois switch there.
             </div>
           </article>
 
