@@ -1899,10 +1899,26 @@ server/Libera/server.log</code></pre>
             <p class="pane-kicker">Chatting</p>
             <h2>IRCv3 Metadata</h2>
             <p class="pane-lead">
-              What you publish about yourself: an avatar, pronouns, a homepage and a
-              status. Clients with IRCv3 metadata support show it beside your name.
-              <code>Settings &gt; Chatting &gt; IRCv3 Metadata</code>.
+              What you publish about yourself: a display name, an avatar, pronouns, a
+              homepage and a status. Clients with IRCv3 metadata support show it beside
+              your name. <code>Settings &gt; Chatting &gt; IRCv3 Metadata</code>.
             </p>
+
+            <h3>What you can publish</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Field</th><th>Key</th><th>What it holds</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Display name</th><td><code>display-name</code></td><td>The name shown in front of your nick.</td><td><code>Alex Chen</code></td></tr>
+                  <tr><th scope="row">Avatar</th><td><code>avatar</code></td><td>An <code>https://</code> link to a picture. Put <code>{size}</code> in it and clients fill in the size they need.</td><td><code>https://example.com/alex.png</code></td></tr>
+                  <tr><th scope="row">Pronouns</th><td><code>pronouns</code></td><td>How you like to be referred to.</td><td><code>they/them</code></td></tr>
+                  <tr><th scope="row">Homepage</th><td><code>homepage</code></td><td>A web address with more about you.</td><td><code>https://example.com</code></td></tr>
+                  <tr><th scope="row">Status</th><td><code>status</code></td><td>A short line about what you're up to. It doesn't mark you away.</td><td><code>Back after lunch</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Settings</h3>
             <div class="table-scroll">
               <table>
                 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
@@ -1913,6 +1929,10 @@ server/Libera/server.log</code></pre>
                 </tbody>
               </table>
             </div>
+            <p>
+              The Modern layout shows a display name in front of the nick, like
+              <code>Alex Chen (alex)</code>. Classic shows the nick alone.
+            </p>
             <div class="docs-note">
               Everything here is visible to everyone on the network. An avatar must
               be an <code>https://</code> link.
