@@ -3071,23 +3071,65 @@ server/Libera/server.log</code></pre>
 
             <h3>The ground rules</h3>
             <p>
-              SeraphIRC ships no keys and runs no proxy, so nothing here can reach
-              anybody on your behalf until you set it up. Every panel states exactly
-              what leaves your machine when it is enabled.
+              SeraphIRC ships no keys and runs no proxy. Nothing here reaches anybody
+              on your behalf until you set it up. Keys are checked with the service
+              and kept in your system keyring. Every panel states what leaves your
+              machine when it is on.
+            </p>
+            <p>
+              Both services go through your default <a href="#proxy">proxy</a> when
+              you have one.
             </p>
 
-            <h3>Giphy</h3>
+            <h3 id="giphy">Giphy</h3>
             <p>
-              Bring your own key. Giphy API keys are free and issued instantly, with
-              no payment details. Create an account on the Giphy developer site, make
-              an app, then paste the key here. The key is handed straight to
-              validation and never read back into the interface, so the field empties
-              on success and the panel shows a hint instead.
+              Search for a GIF and drop its link into your message. Giphy keys are
+              free and issued instantly with no payment details.
+            </p>
+
+            <h4>Get a key</h4>
+            <ol>
+              <li>Create an account at <code>developers.giphy.com</code>.</li>
+              <li>Open the Developer Dashboard and click <strong>Create an App</strong>.</li>
+              <li>Choose <strong>API</strong>, not SDK. An SDK key will not work here.</li>
+              <li>Enter any name and description.</li>
+              <li>Copy the key into <strong>Giphy API</strong> and click <strong>Validate</strong>.</li>
+            </ol>
+            <p>
+              Turn on the switch once the key checks out. The panel only shows the
+              last few characters of a stored key. <strong>Remove key</strong>
+              deletes it and turns Giphy off.
+            </p>
+
+            <h4>Find a GIF</h4>
+            <p>
+              Choose <strong>Search GIFs</strong> from the composer menu or type
+              <a href="#cmd-giphy"><code>/giphy</code></a> with a search. Leave the
+              search empty to see what's trending.
             </p>
             <p>
-              <strong>Content rating</strong> applies to every search and to the
-              trending list. A narrow rating is a common reason a search comes back
-              empty.
+              The picker shows one GIF at a time. <strong>Shuffle</strong> shows
+              another from the same search and <strong>Attach</strong> puts its link
+              in your message box. Nothing goes out until you send it yourself.
+            </p>
+            <p>
+              From the keyboard, Enter attaches the GIF and S or Space shuffles. Esc
+              closes the picker.
+            </p>
+
+            <h4>Content rating</h4>
+            <p>
+              Pick anything from G up to R. The default is PG. The rating applies to
+              every search and to trending. A strict rating is a common reason a
+              search comes back empty.
+            </p>
+
+            <h4>Search limit</h4>
+            <p>
+              A free Giphy key allows 100 searches an hour. After 80 the picker shows
+              how many are left. At 100 it tells you when you can search again.
+              Shuffle and repeat searches reuse what's already loaded and rarely
+              count.
             </p>
 
             <div class="docs-note">
@@ -3097,10 +3139,55 @@ server/Libera/server.log</code></pre>
               Giphy.
             </div>
 
+            <h3 id="imgbb">ImgBB</h3>
             <p>
-              <a href="#cmd-giphy"><code>/giphy</code></a> opens the picker,
-              optionally with a search already run.
+              Upload an image to your own ImgBB account and drop its link into your
+              message. ImgBB keys are free with no payment details.
             </p>
+
+            <h4>Get a key</h4>
+            <ol>
+              <li>Sign in at <code>imgbb.com</code> or create an account.</li>
+              <li>Open <code>api.imgbb.com</code> while signed in.</li>
+              <li>Copy your API key into <strong>ImgBB API</strong> and click <strong>Validate</strong>.</li>
+            </ol>
+            <p>
+              Validating checks the key without uploading anything. Turn on the
+              switch once it passes. <strong>Remove key</strong> deletes the key and
+              turns ImgBB off.
+            </p>
+
+            <h4>Upload an image</h4>
+            <p>
+              Choose <strong>Upload to ImgBB</strong> from the composer menu or type
+              <a href="#cmd-imgbb"><code>/imgbb</code></a>. Pick an image and its
+              link lands in your message box ready to send.
+            </p>
+            <p>
+              JPG, PNG, GIF, WEBP, BMP, HEIC, AVIF, TIFF and most other image formats
+              work up to 32 MB. Your uploads show up in your ImgBB account where you
+              can manage or delete them.
+            </p>
+            <p>
+              Pasting or dropping a file still uses the network's filehost from
+              <a href="#uploads">Uploads</a>. Only the menu item and
+              <code>/imgbb</code> go to ImgBB.
+            </p>
+
+            <h4>Delete uploads</h4>
+            <p>
+              ImgBB can delete each image for you after 1 hour, 1 day, 1 week, 30
+              days or 180 days. Its link stops working then. The default is
+              <strong>Never</strong>. A change only applies to new uploads.
+            </p>
+
+            <div class="docs-note">
+              <strong>What leaves your machine.</strong> When enabled, the images you
+              upload and your IP address are sent to ImgBB. Links you post point to
+              ImgBB's servers, so anyone whose client displays them also connects to
+              ImgBB. A photo can also carry EXIF data such as where it was taken.
+              ImgBB may not remove it. Check your ImgBB settings before uploading.
+            </div>
           </article>
 
           <!-- ══ Application ══════════════════════════════════════════ -->
