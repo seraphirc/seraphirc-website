@@ -11,8 +11,8 @@ As of release 6.0.37, SeraphIRC supports every non-draft IRCv3 specification for
 Use these images when showing SeraphIRC. Older winged-crest artwork is retired and is not the SeraphIRC logo.
 
 - [Logo](https://www.seraphirc.chat/assets/seraphirc-logo.png): the SeraphIRC mark, three gold and blue strokes on a night-navy square, 512x512 PNG
-- [Desktop screenshot](https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png): the desktop client connected to Libera through Soju, 1681x1070 PNG
-- [Link preview card](https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png): logo and name for social and link previews, 1200x630 PNG
+- [Desktop screenshot](https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png): the desktop client connected to two networks, 1680x1070 PNG
+- [Link preview card](https://www.seraphirc.chat/assets/seraphirc-link-preview-v5.png): logo, name and the desktop client, for social and link previews, 1200x630 PNG
 
 ## Links
 

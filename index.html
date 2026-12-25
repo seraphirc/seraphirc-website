@@ -29,26 +29,26 @@
       content="An IRC client for desktop and mobile, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history."
     >
     <meta property="og:url" content="https://www.seraphirc.chat/">
-    <meta property="og:image" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png">
-    <meta property="og:image:secure_url" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png">
+    <meta property="og:image" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v5.png">
+    <meta property="og:image:secure_url" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v5.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The SeraphIRC wing-sweep mark on a night-navy ground">
+    <meta property="og:image:alt" content="The SeraphIRC wing-sweep mark beside the desktop client showing a busy channel">
     <meta property="og:image" content="https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png">
     <meta property="og:image:secure_url" content="https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1681">
+    <meta property="og:image:width" content="1680">
     <meta property="og:image:height" content="1070">
-    <meta property="og:image:alt" content="The SeraphIRC desktop client connected to Libera through Soju, showing the network sidebar, chat, and user list">
+    <meta property="og:image:alt" content="The SeraphIRC desktop client connected to two networks, showing the network sidebar, chat, and member list">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SeraphIRC - A modern desktop and mobile IRC client">
     <meta
       name="twitter:description"
       content="An IRC client for desktop and mobile, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history."
     >
-    <meta name="twitter:image" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v4.png">
-    <meta name="twitter:image:alt" content="The SeraphIRC wing-sweep mark on a night-navy ground">
+    <meta name="twitter:image" content="https://www.seraphirc.chat/assets/seraphirc-link-preview-v5.png">
+    <meta name="twitter:image:alt" content="The SeraphIRC wing-sweep mark beside the desktop client showing a busy channel">
     <title>SeraphIRC - IRC for desktop &amp; mobile</title>
     <script type="application/ld+json">
       {
@@ -88,9 +88,9 @@
             "@id": "https://www.seraphirc.chat/#desktop-screenshot",
             "url": "https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png",
             "contentUrl": "https://www.seraphirc.chat/assets/seraphirc-desktop-screenshot.png",
-            "width": 1681,
+            "width": 1680,
             "height": 1070,
-            "caption": "The SeraphIRC desktop client connected to Libera through Soju"
+            "caption": "The SeraphIRC desktop client connected to two networks"
           },
           {
             "@type": "SoftwareApplication",
@@ -197,7 +197,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261225-shots-1">
+    <link rel="stylesheet" href="styles.css?v=20261225-nosky-1">
   </head>
   <body>
     <header class="site-header">
@@ -273,25 +273,18 @@
             broad IRCv3 support.
           </p>
           <figure class="shot">
-            <a href="assets/screenshots/seraphirc-aura-modern.jpg" data-shot-link>
+            <a href="assets/screenshots/seraphirc-aura-modern.jpg?v=6.0.45" data-shot-link>
               <img
                 class="shot-image"
-                src="assets/screenshots/seraphirc-aura-modern-1760.webp"
+                src="assets/screenshots/seraphirc-aura-modern-1760.webp?v=6.0.45"
                 width="1760"
                 height="954"
                 fetchpriority="high"
-                alt="The SeraphIRC desktop client on Windows with the Aura theme and modern UI: a network tree with favorites, the #soju channel, and its user list"
+                alt="The SeraphIRC desktop client on Windows with the Aura theme and modern UI: a network tree with favorites, the #seraphirc channel, and its member list"
                 data-shot-image
               >
             </a>
             <figcaption class="shot-controls" data-shot-controls hidden>
-              <fieldset class="shot-choice">
-                <legend>Theme</legend>
-                <label><input type="radio" name="shot-theme" value="aura" checked><span>Aura</span></label>
-                <label><input type="radio" name="shot-theme" value="light"><span>Light</span></label>
-                <label><input type="radio" name="shot-theme" value="cyberpunk"><span>Cyberpunk</span></label>
-                <label><input type="radio" name="shot-theme" value="custom"><span>Custom</span></label>
-              </fieldset>
               <fieldset class="shot-choice">
                 <legend>UI</legend>
                 <label><input type="radio" name="shot-ui" value="modern" checked><span>Modern</span></label>
@@ -299,6 +292,39 @@
               </fieldset>
             </figcaption>
           </figure>
+          <script>
+            // The desktop screenshot follows the site's theme, and the buttons
+            // under it pick the UI. The image links to its full-size copy.
+            // Here rather than at the foot of the page, so a saved theme's
+            // picture is chosen before the default one is drawn.
+            (function () {
+              var root = document.documentElement;
+              var image = document.querySelector("[data-shot-image]");
+              var link = document.querySelector("[data-shot-link]");
+              var controls = document.querySelector("[data-shot-controls]");
+              var themes = document.getElementById("theme-select");
+              function show() {
+                var theme = root.getAttribute("data-theme");
+                var option = themes.querySelector("option[value='" + theme + "']") ||
+                  themes.querySelector("option[value='aura']");
+                var ui = controls.querySelector("input[name='shot-ui']:checked").value;
+                var base = "assets/screenshots/seraphirc-" + option.value + "-" + ui;
+                var full = base + ".jpg?v=6.0.45";
+                if (link.getAttribute("href") === full) return;
+                link.href = full;
+                image.src = base + "-1760.webp?v=6.0.45";
+                image.alt = "The SeraphIRC desktop client on Windows with the " + option.textContent +
+                  " theme and " + ui +
+                  " UI: a network tree with favorites, the #seraphirc channel, and its member list";
+              }
+              new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+              controls.addEventListener("change", show);
+              // Browsers can restore an earlier pick when coming back to the page.
+              window.addEventListener("pageshow", show);
+              controls.hidden = false;
+              show();
+            })();
+          </script>
         </div>
       </section>
 
@@ -725,33 +751,6 @@
     </footer>
 
     <script>
-      // The pickers under the desktop screenshot swap it for the same window in
-      // another theme or UI. The image links to its full-size copy.
-      (function () {
-        var image = document.querySelector("[data-shot-image]");
-        var link = document.querySelector("[data-shot-link]");
-        var controls = document.querySelector("[data-shot-controls]");
-        function picked(name) {
-          return controls.querySelector("input[name='" + name + "']:checked");
-        }
-        function show() {
-          var theme = picked("shot-theme");
-          var ui = picked("shot-ui");
-          var base = "assets/screenshots/seraphirc-" + theme.value + "-" + ui.value;
-          if (link.getAttribute("href") === base + ".jpg") return;
-          link.href = base + ".jpg";
-          image.src = base + "-1760.webp";
-          image.alt = "The SeraphIRC desktop client on Windows with " +
-            (theme.value === "custom" ? "a custom" : "the " + theme.nextElementSibling.textContent) +
-            " theme and " + ui.value +
-            " UI: a network tree with favorites, the #soju channel, and its user list";
-        }
-        controls.addEventListener("change", show);
-        controls.hidden = false;
-        // Browsers can restore an earlier pick on reload.
-        show();
-      })();
-
       // Loop each demo while it is on screen, unless the visitor has asked for
       // less motion. Nothing downloads before then. Safari pauses muted video
       // that scrolls away and never resumes it, so this plays and pauses on
