@@ -543,6 +543,13 @@
               how to authenticate. SeraphIRC can keep as many connected as you like.
             </p>
 
+            <h3>The first launch</h3>
+            <p>
+              <strong>Start Quick Setup</strong> asks you to pick Modern or Classic,
+              with a small picture of each, then helps you add your first network.
+              You can switch at any time under <a href="#layout">Layout</a>.
+            </p>
+
             <h3>Saving a network</h3>
             <p>
               Networks are created in the Network Manager rather than by command. It
@@ -857,6 +864,17 @@
               and close buttons.
             </p>
 
+            <h3>The topic bar</h3>
+            <p>
+              A long topic shows its first two lines. Click the arrow beside it to
+              read the rest, and again to fold it back. Each channel remembers its
+              choice.
+            </p>
+            <p>
+              The number at the right is how many people are in the channel. Click
+              it to show or hide the member list.
+            </p>
+
             <h3>Hiding the topic bar</h3>
             <p>
               Click the topic bar button in the toolbar, choose <strong>View &gt; Hide
@@ -1038,7 +1056,7 @@
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Toolbar logo follows theme</th><td><code>on</code></td><td>Tints the toolbar logo with your theme's colors.</td></tr>
-                  <tr><th scope="row">Atmosphere</th><td>50</td><td>Celestial dust across the toolbar, treebar, and member list. Presets for Off, Subtle, Default, and Full.</td></tr>
+                  <tr><th scope="row">Atmosphere</th><td>0</td><td>Celestial dust across the toolbar, treebar, and member list. Off to start with. Presets for Off, Subtle, Medium, and Full.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1052,9 +1070,10 @@
             <h3>Window</h3>
             <p>
               <strong>Chrome style</strong> sets how the surfaces around your theme
-              are dressed: Auto, macOS, or Seraph. Seraph adds gradient panels and
-              accent glows. macOS is flat, with hairlines and the system type scale.
-              Auto picks macOS on a Mac and Seraph everywhere else.
+              are dressed. <strong>Glow &amp; Gradients</strong>, the default, adds
+              gradient panels, outlines, and a soft glow. <strong>No Glow</strong>
+              draws the same interface with plain fills, and colors the title bar of
+              the floating window you are using while the others are dimmed.
             </p>
             <p>
               <strong>Window controls</strong> sets the buttons on channel, query,
@@ -1108,8 +1127,8 @@
             <h3>Fonts</h3>
             <p>
               The interface font and the message font are set separately, family and
-              size each, from the fonts installed on your system. Both start at
-              <code>system-ui</code> at 15px.
+              size each. Both start at Noto Sans Mono at 14px, which comes with
+              SeraphIRC. You can also pick any font installed on your system.
             </p>
             <div class="table-scroll">
               <table>
@@ -1160,8 +1179,8 @@
             <p>
               <strong>Enhanced composer</strong> puts a formatting bar above the
               message box with buttons for bold, italic, underline, strikethrough,
-              code, spoilers, and color. On for Modern and off for Classic by
-              default. The buttons insert the same markers you would type by hand
+              code, spoilers, and color. On by default in both layouts. The
+              buttons insert the same markers you would type by hand
               (see <a href="#formatting">Text Formatting</a>), and pressing one again
               on styled text removes the style. The bar follows Automatic text
               formatting under <a href="#messages">Messages</a>, and is hidden when
@@ -1183,12 +1202,12 @@
               name, as in older IRC clients. Off by default.
             </p>
             <p>
-              <strong>Enhanced events, textures and colors</strong> (Modern) adds
-              texture, a rail in each speaker's color, time dividers, and joins and
-              quits as chips. On by default. Chat texture, treebar and nicklist
-              textures, the message highlight rail, the message color gradient,
-              enhanced events, and the activity duration gap can each be turned off
-              on their own.
+              <strong>Enhanced colors and dividers</strong> (Modern) adds a rail and
+              gradient in each speaker's color, and dividers where a conversation
+              went quiet. Off by default. With it on, <strong>Message highlight
+              rail</strong>, <strong>Message color gradient</strong>, and
+              <strong>Show activity duration gap</strong> can each be turned off on
+              their own.
             </p>
             <p id="layout-hover-actions">
               <strong>Hover on message for actions</strong> shows Reply, React,
@@ -1204,7 +1223,7 @@
                   <tr id="layout-favorites"><th scope="row">Favorites in treebar</th><td><code>on</code></td><td>Your <a href="#channels">favorite channels and queries</a> in a card above your networks. Off, they stay a click away from the star in the toolbar.</td></tr>
                   <tr id="layout-compact-treebar"><th scope="row">Compact treebar</th><td><code>off</code></td><td>Networks as a classic tree of folders. Click a network to open its server window. Its <strong>...</strong> button or a right-click opens its actions.</td></tr>
                   <tr id="layout-network-icons"><th scope="row">Network icons</th><td><code>on</code></td><td>The icon a network provides, beside its name. Off, every network shows the generic icon.</td></tr>
-                  <tr><th scope="row">Userlist control panel</th><td><code>on</code></td><td>Action buttons under the member list. Click a name, then a button. Right-click a button to reassign it, add more, or remove it.</td></tr>
+                  <tr><th scope="row">Userlist control panel</th><td><code>on</code></td><td>Action buttons under the member list. Click a name, then a button. Starts with Query, Mention, Whois, Seraph Xfer, Op, DeOp, Kick, and Ban. Right-click a button to reassign it, add more, or remove it.</td></tr>
                   <tr><th scope="row">Server latency graphs</th><td><code>on</code></td><td>Round trip time to the IRC server, in the sidebar. Hover for each sample and the minimum, average, and maximum. Off, nothing is sent to measure it.</td></tr>
                   <tr><th scope="row">Show in the member list</th><td><code>off</code></td><td>Puts the latency graph in the member list as well.</td></tr>
                 </tbody>
@@ -1976,7 +1995,7 @@ server/Libera/server.log</code></pre>
                   <tr><th scope="row">Redaction visibility</th><td><code>off</code></td><td>Click a deleted message to see what it said. Off shows only the "Message deleted by" note.</td></tr>
                   <tr><th scope="row">Long-history scrolling</th><td><code>on</code></td><td>Keeps busy channels fast while you scroll up, and loads older lines from your logs and the bouncer. Off scrolls the way earlier versions did.</td></tr>
                   <tr><th scope="row">Enable transcript glide</th><td><code>on</code></td><td>New lines slide in at the bottom instead of appearing at once. Skipped in very busy channels and when your system's reduce motion setting is on. If the transcript flickers or lags, turn it off.</td></tr>
-                  <tr><th scope="row">Joins, parts, quits and nick changes</th><td>Summarize</td><td>Show, Summarize, or Hide. Summarize folds a run into one line, such as "4 joined, 2 quit", that expands on click.</td></tr>
+                  <tr><th scope="row">Joins, parts, quits and nick changes</th><td>Summarize</td><td>Show, Summarize, or Hide. Summarize folds a run into one line, such as "4 users joined, 2 quit", that expands on click.</td></tr>
                 </tbody>
               </table>
             </div>
