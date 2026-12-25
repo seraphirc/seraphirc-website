@@ -817,6 +817,17 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
 .lightbox-frame { width: 100%; max-height: calc(100vh - 32px); overflow: hidden; }
 .lightbox-frame img { display: block; width: 100%; height: auto; cursor: zoom-out; }
 
+/* The home page screenshot, popped out at up to its full size. */
+.shot-lightbox { --lightbox-image-width: 2560px; --lightbox-aspect: 1.844; }
+.shot-lightbox img { background-size: 100% 100%; }
+@media (min-width: 800px) {
+  .shot > a { cursor: zoom-in; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shot-lightbox[open] { animation: shot-pop 0.16s ease-out; }
+}
+@keyframes shot-pop { from { opacity: 0; transform: scale(0.94); } }
+
 
 /* 7. Plain content pages -------------------------------------------------------- */
 

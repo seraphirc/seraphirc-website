@@ -197,7 +197,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261225-nosky-1">
+    <link rel="stylesheet" href="styles.css?v=20261225-shotpop-1">
   </head>
   <body>
     <header class="site-header">
@@ -292,9 +292,18 @@
               </fieldset>
             </figcaption>
           </figure>
+          <dialog class="image-lightbox shot-lightbox" aria-label="SeraphIRC screenshot" data-shot-dialog>
+            <form method="dialog">
+              <button class="lightbox-close" type="submit" aria-label="Close screenshot"></button>
+            </form>
+            <div class="lightbox-frame">
+              <img width="2560" height="1388" alt="" data-shot-full>
+            </div>
+          </dialog>
           <script>
             // The desktop screenshot follows the site's theme, and the buttons
-            // under it pick the UI. The image links to its full-size copy.
+            // under it pick the UI. A click pops the full-size copy out over
+            // the page. A click anywhere or Escape puts it back.
             // Here rather than at the foot of the page, so a saved theme's
             // picture is chosen before the default one is drawn.
             (function () {
@@ -319,6 +328,23 @@
               }
               new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
               controls.addEventListener("change", show);
+              var dialog = document.querySelector("[data-shot-dialog]");
+              var full = document.querySelector("[data-shot-full]");
+              link.addEventListener("click", function (event) {
+                // The plain link stays for a new tab, and for phones, where the
+                // pop-out would be no bigger than the picture on the page.
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                if (typeof dialog.showModal !== "function" || window.innerWidth < 800) return;
+                event.preventDefault();
+                if (full.getAttribute("src") !== link.getAttribute("href")) {
+                  // The picture already on the page stands in while the big one loads.
+                  full.style.backgroundImage = "url('" + image.currentSrc + "')";
+                  full.src = link.getAttribute("href");
+                }
+                full.alt = image.alt;
+                dialog.showModal();
+              });
+              dialog.addEventListener("click", function () { dialog.close(); });
               // Browsers can restore an earlier pick when coming back to the page.
               window.addEventListener("pageshow", show);
               controls.hidden = false;
