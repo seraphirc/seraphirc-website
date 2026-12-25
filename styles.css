@@ -392,22 +392,67 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   .wordmark-name .wordmark-text { animation: none !important; }
 }
 
-/* Desktop demo video. */
+/* Desktop screenshot, with theme and UI pickers under it. */
 .shot { max-width: 880px; margin: 32px 0 0; }
-.demo-video {
+.shot a { display: block; border-radius: var(--radius); }
+.shot-image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2558 / 1550;
+  aspect-ratio: 1760 / 954;
   background: var(--panel);
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
 }
-.shot figcaption {
-  margin-top: 12px;
-  color: var(--dim);
+.shot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 14px;
+}
+.shot-controls[hidden] { display: none; }
+.shot-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   font-size: 0.9rem;
 }
+/* Floated so the legend sits in the row with its options. */
+.shot-choice legend {
+  float: left;
+  margin-right: 4px;
+  padding: 0;
+  color: var(--dim);
+}
+.shot-choice label { position: relative; cursor: pointer; }
+.shot-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.shot-choice span {
+  display: block;
+  padding: 4px 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.shot-choice label:hover span { background: var(--panel-2); }
+.shot-choice input:checked + span {
+  color: var(--text);
+  background: var(--raised);
+  border-color: var(--accent);
+}
+.shot-choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .section {
   padding: 48px 0;

@@ -10,8 +10,8 @@
     <meta name="theme-color" content="#192035">
     <!-- The one place to bump each release. The desktop client reads these to
          offer updates, and the download section fills in its version line from them. -->
-    <meta name="seraphirc:latest-version" content="6.0.44">
-    <meta name="seraphirc:release-date" content="2026-12-17">
+    <meta name="seraphirc:latest-version" content="6.0.45">
+    <meta name="seraphirc:release-date" content="2026-12-25">
     <meta name="seraphirc:download-url" content="https://www.seraphirc.chat/#download">
     <link rel="canonical" href="https://www.seraphirc.chat/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -112,7 +112,8 @@
             "image": "https://www.seraphirc.chat/assets/seraphirc-logo.png",
             "screenshot": [
               { "@id": "https://www.seraphirc.chat/#desktop-screenshot" },
-              "https://www.seraphirc.chat/assets/demo/seraphirc-demo-poster.jpg"
+              "https://www.seraphirc.chat/assets/screenshots/seraphirc-aura-modern.jpg",
+              "https://www.seraphirc.chat/assets/screenshots/seraphirc-aura-classic.jpg"
             ],
             "license": "Proprietary",
             "offers": {
@@ -196,7 +197,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261127-sky-2">
+    <link rel="stylesheet" href="styles.css?v=20261225-shots-1">
   </head>
   <body>
     <header class="site-header">
@@ -272,29 +273,31 @@
             broad IRCv3 support.
           </p>
           <figure class="shot">
-            <!-- The poster is a still from the video. It is what crawlers, link
-                 previews and AI tools see, since they don't read video frames. -->
-            <video
-              class="demo-video"
-              src="assets/demo/seraphirc-demo.mp4?v=20261111-demo-1"
-              poster="assets/demo/seraphirc-demo-poster.jpg?v=20261117-1"
-              width="2558"
-              height="1550"
-              controls
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              data-demo-video
-              aria-label="A demo of the SeraphIRC desktop client"
-            >
+            <a href="assets/screenshots/seraphirc-aura-modern.jpg" data-shot-link>
               <img
-                src="assets/demo/seraphirc-demo-poster.jpg?v=20261117-1"
-                width="1920"
-                height="1163"
-                alt="The SeraphIRC desktop client on Windows: a network tree with favorites, three channel windows side by side, and their user lists"
+                class="shot-image"
+                src="assets/screenshots/seraphirc-aura-modern-1760.webp"
+                width="1760"
+                height="954"
+                fetchpriority="high"
+                alt="The SeraphIRC desktop client on Windows with the Aura theme and modern UI: a network tree with favorites, the #soju channel, and its user list"
+                data-shot-image
               >
-            </video>
+            </a>
+            <figcaption class="shot-controls" data-shot-controls hidden>
+              <fieldset class="shot-choice">
+                <legend>Theme</legend>
+                <label><input type="radio" name="shot-theme" value="aura" checked><span>Aura</span></label>
+                <label><input type="radio" name="shot-theme" value="light"><span>Light</span></label>
+                <label><input type="radio" name="shot-theme" value="cyberpunk"><span>Cyberpunk</span></label>
+                <label><input type="radio" name="shot-theme" value="custom"><span>Custom</span></label>
+              </fieldset>
+              <fieldset class="shot-choice">
+                <legend>UI</legend>
+                <label><input type="radio" name="shot-ui" value="modern" checked><span>Modern</span></label>
+                <label><input type="radio" name="shot-ui" value="classic"><span>Classic</span></label>
+              </fieldset>
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -722,6 +725,33 @@
     </footer>
 
     <script>
+      // The pickers under the desktop screenshot swap it for the same window in
+      // another theme or UI. The image links to its full-size copy.
+      (function () {
+        var image = document.querySelector("[data-shot-image]");
+        var link = document.querySelector("[data-shot-link]");
+        var controls = document.querySelector("[data-shot-controls]");
+        function picked(name) {
+          return controls.querySelector("input[name='" + name + "']:checked");
+        }
+        function show() {
+          var theme = picked("shot-theme");
+          var ui = picked("shot-ui");
+          var base = "assets/screenshots/seraphirc-" + theme.value + "-" + ui.value;
+          if (link.getAttribute("href") === base + ".jpg") return;
+          link.href = base + ".jpg";
+          image.src = base + "-1760.webp";
+          image.alt = "The SeraphIRC desktop client on Windows with " +
+            (theme.value === "custom" ? "a custom" : "the " + theme.nextElementSibling.textContent) +
+            " theme and " + ui.value +
+            " UI: a network tree with favorites, the #soju channel, and its user list";
+        }
+        controls.addEventListener("change", show);
+        controls.hidden = false;
+        // Browsers can restore an earlier pick on reload.
+        show();
+      })();
+
       // Loop each demo while it is on screen, unless the visitor has asked for
       // less motion. Nothing downloads before then. Safari pauses muted video
       // that scrolls away and never resumes it, so this plays and pauses on
