@@ -592,16 +592,11 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   gap: 40px;
   align-items: start;
 }
-.phone-video {
-  display: block;
-  width: 280px;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 860 / 1766;
-  background: var(--panel);
-  border: 1px solid var(--line-2);
-  border-radius: 14px;
-}
+.phone-shot { width: 280px; max-width: 100%; margin: 0; }
+.phone-shot a,
+.phone-shot .shot-image { border-radius: 20px; }
+.phone-shot .shot-image { aspect-ratio: 1080 / 2400; }
+.phone-shot .shot-controls { justify-content: center; }
 
 /* News */
 .post {
@@ -820,6 +815,15 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
 /* The home page screenshot, popped out at up to its full size. */
 .shot-lightbox { --lightbox-image-width: 2560px; --lightbox-aspect: 1.844; }
 .shot-lightbox img { background-size: 100% 100%; }
+/* The close button stands beside the phone, clear of its status bar. */
+.phone-lightbox {
+  --lightbox-image-width: min(1080px, calc(100vw - 136px));
+  --lightbox-aspect: 0.45;
+  overflow: visible;
+  border-radius: 28px;
+}
+.phone-lightbox .lightbox-frame { border-radius: 27px; }
+.phone-lightbox form { top: 0; right: -50px; }
 @media (min-width: 800px) {
   .shot > a { cursor: zoom-in; }
 }
