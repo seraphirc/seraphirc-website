@@ -824,8 +824,37 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
 }
 .phone-lightbox .lightbox-frame { border-radius: 27px; }
 .phone-lightbox form { top: 0; right: -50px; }
-@media (min-width: 800px) {
-  .shot > a { cursor: zoom-in; }
+.shot > a { cursor: zoom-in; }
+/* Phones. Fitted to the screen the picture would be no larger than the one on
+   the page, so it fills the pop-out both ways and swipes for the rest. */
+@media (max-width: 799px), (max-height: 500px) {
+  .shot-lightbox {
+    --pop-height: calc(100vh - 32px);
+    width: calc(100vw - 24px);
+    max-height: var(--pop-height);
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .shot-lightbox .lightbox-frame {
+    max-height: var(--pop-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 0;
+  }
+  .shot-lightbox img {
+    width: max(100%, calc(var(--pop-height) * var(--lightbox-aspect)));
+    max-width: none;
+  }
+  .phone-lightbox { width: min(calc(100vw - 24px), 420px); }
+  .shot-lightbox form { top: 10px; right: 10px; }
+  .shot-lightbox .lightbox-close { width: 44px; height: 44px; }
+  .shot-lightbox .lightbox-close::before,
+  .shot-lightbox .lightbox-close::after { top: 20px; left: 13px; }
+  html:has(.shot-lightbox[open]) { overflow: hidden; }
+  /* The browser's own bars come and go, so measure what is showing now. */
+  @supports (height: 100dvh) {
+    .shot-lightbox { --pop-height: calc(100dvh - 32px); }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .shot-lightbox[open] { animation: shot-pop 0.16s ease-out; }

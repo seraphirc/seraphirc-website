@@ -201,7 +201,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261225-phoneshot-2">
+    <link rel="stylesheet" href="styles.css?v=20261226-popout-1">
   </head>
   <body>
     <header class="site-header">
@@ -335,10 +335,9 @@
               var dialog = document.querySelector("[data-shot-dialog='" + name + "']");
               var full = dialog.querySelector("[data-shot-full]");
               link.addEventListener("click", function (event) {
-                // The plain link stays for a new tab, and for phones, where the
-                // pop-out would be no bigger than the picture on the page.
+                // The plain link stays for a new tab.
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                if (typeof dialog.showModal !== "function" || window.innerWidth < 800) return;
+                if (typeof dialog.showModal !== "function") return;
                 event.preventDefault();
                 if (full.getAttribute("src") !== link.getAttribute("href")) {
                   // The picture already on the page stands in while the big one loads.
@@ -347,6 +346,11 @@
                 }
                 full.alt = image.alt;
                 dialog.showModal();
+                // On a small screen the picture is larger than the pop-out and
+                // swipes around. It starts where the chat does, past the tree.
+                var frame = full.parentNode;
+                frame.scrollTop = 0;
+                frame.scrollLeft = frame.scrollWidth * 0.16;
               });
               dialog.addEventListener("click", function () { dialog.close(); });
               // Browsers can restore an earlier pick when coming back to the page.
