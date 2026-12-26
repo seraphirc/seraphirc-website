@@ -866,17 +866,18 @@
 
             <h3>The topic bar</h3>
             <p>
-              A long topic shows its first two lines. Click the arrow beside it to
-              read the rest, and again to fold it back. Each channel remembers its
-              choice.
+              The channel's name, user count and modes share the first line. The
+              topic sits underneath in full.
             </p>
             <p>
-              The channel's modes sit under its name. The <strong>i</strong> button
-              opens Channel Info, and hides when the window is very narrow.
+              Click the pin to fold the topic to one line, and again to show all of
+              it. Each channel remembers its choice.
             </p>
             <p>
-              The number at the right is how many people are in the channel. Click
-              it to show or hide the member list.
+              Click the user count to show or hide the member list. The
+              <strong>i</strong> button at the right opens Channel Info, and hides
+              when the window is very narrow. Clicking the channel's name opens it
+              too.
             </p>
             <p>
               The bar is a rounded card. To run it straight across the full width,
@@ -1096,6 +1097,7 @@
               <table>
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
+                  <tr id="theme-gradient-brightness"><th scope="row">Gradient brightness</th><td>35</td><td>How strong the gradients on the bars and side panels are. Presets for Flat, Subtle, Medium, and Full. Not used with No Glow.</td></tr>
                   <tr><th scope="row">Compact toolbar</th><td><code>off</code></td><td>Packs the toolbar into one dense row and shrinks the connection pill to a status light. Hover and click work as before.</td></tr>
                   <tr><th scope="row">Seamless maximize</th><td><code>on</code></td><td>A maximized window drops its title bar. The topic line shows the name and details the title bar carried.</td></tr>
                   <tr><th scope="row">Window opacity</th><td>100</td><td>50 to 100. Fades the window surface only, never the text.</td></tr>
@@ -1183,8 +1185,8 @@
             <p id="layout-topic-bar">
               <strong>Topic bar style</strong> applies to both layouts.
               <strong>Rounded</strong>, the default, is a card just inside the
-              window's edges. <strong>Straight</strong> has square corners and runs
-              the full width.
+              window's edges, and the side panels curve where they meet the chat.
+              <strong>Straight</strong> has square corners and runs the full width.
             </p>
             <p>
               Each layout keeps its own choices below, and the page shows the ones
@@ -1227,6 +1229,11 @@
               <strong>Rail style</strong> and <strong>Gradient shape</strong> sit
               under the rail and the gradient. Each is <strong>Rounded</strong> by
               default, or <strong>Straight</strong> for square ends.
+            </p>
+            <p id="layout-textures">
+              <strong>Chat texture</strong> and <strong>Treebar and nicklist
+              textures</strong> are under it too. They add a faint dot pattern
+              behind the messages and the side panels. Both are off by default.
             </p>
             <p id="layout-hover-actions">
               <strong>Hover on message for actions</strong> shows Reply, React,
