@@ -401,16 +401,22 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   .wordmark-name .wordmark-text { animation: none !important; }
 }
 
-/* Screenshots: the desktop with the phone beside it. They follow the site
-   theme, with one UI picker under both. The columns share the width by each
-   picture's shape (width / height), so the two come out the same height. */
+/* Screenshots: the desktop at full width, with the phone standing over its
+   lower corner and the UI picker in the space the phone leaves below. They
+   follow the site theme. The phone's margin is a share of its own width, so
+   it hangs the same way at every size. */
 .shots {
   display: grid;
-  grid-template-columns: minmax(0, 1.845fr) minmax(0, 0.45fr);
-  gap: 14px 18px;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 21%, 224px);
+  gap: 0 44px;
   margin-top: 32px;
 }
-.shots .shot-controls { grid-column: 1 / -1; }
+.shots .shot { grid-column: 1 / -1; }
+.shots .phone-shot {
+  grid-area: 2 / 2;
+  margin: -178% 16px 0 -16px;
+}
+.shots .shot-controls { grid-area: 2 / 1; align-self: start; margin-top: 14px; }
 .shot { margin: 0; }
 .shot a { display: block; border-radius: var(--radius); }
 .shot-image {
@@ -422,8 +428,8 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
 }
-/* One row the width of both pictures: the layout switch on the left, the
-   note about themes on the right. */
+/* One row beside the phone: the layout switch on the left, the note about
+   themes on the right. */
 .shot-controls {
   display: flex;
   flex-wrap: wrap;
@@ -494,22 +500,18 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
 .shot-note button:hover { color: var(--accent-bright); }
 .phone-shot a,
 .phone-shot .shot-image { border-radius: 16px; }
-.phone-shot .shot-image { aspect-ratio: 1080 / 2400; }
-/* Too narrow for a row: the phone stands over the desktop's lower corner,
-   with the picker in the space it leaves. The margin is a share of the
-   phone's own width. */
+.phone-shot .shot-image {
+  aspect-ratio: 1080 / 2400;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+}
+/* Phones: the desktop picture is short here, so the phone hangs further
+   below it and the picker stacks. */
 @media (max-width: 600px) {
   .shots {
     grid-template-columns: minmax(0, 1fr) min(40%, 170px);
     gap: 0 12px;
   }
-  .shots .shot { grid-column: 1 / -1; }
-  .shots .phone-shot {
-    grid-area: 2 / 2;
-    margin: -72% 8px 0 -8px;
-  }
-  .phone-shot .shot-image { box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5); }
-  .shots .shot-controls { grid-area: 2 / 1; align-self: start; margin-top: 14px; }
+  .shots .phone-shot { margin: -72% 8px 0 -8px; }
   .shot-choice { display: block; }
   .shot-choice legend { float: none; margin: 0 0 6px; }
   .shot-switch span { padding: 4px 12px; }
