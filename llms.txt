@@ -1,6 +1,17 @@
 # SeraphIRC
 
-> SeraphIRC is an IRC client for Windows, macOS, Linux, iPhone, iPad and Android, with full non-draft IRCv3 support, Soju and ZNC bouncer support, and locally stored history.
+> SeraphIRC is a modern IRC client for Windows, macOS, Linux, iPhone, iPad and Android. It supports every finished IRCv3 spec, Tor, and soju and ZNC bouncers.
+
+## Features
+
+- Classic and modern layouts, 22 built-in themes on desktop and 27 on mobile
+- Replies, reactions, link previews and search across chat history
+- Direct connections to IRC networks, or through a soju or ZNC bouncer
+- Connects through Tor or any SOCKS5 proxy, on desktop and mobile
+- Runs scripts written in the mIRC scripting language (desktop only). Dialogs and picture windows are not supported yet.
+- Encrypted file transfer and private chat directly between SeraphIRC users (desktop only)
+- Push notifications on iPhone, iPad and Android
+- Free on desktop and Android. The iPhone and iPad app costs 0.99 USD.
 
 ## IRCv3 support
 
