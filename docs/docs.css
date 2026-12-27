@@ -410,6 +410,7 @@ pre.entry-examples code {
 /* ── Tables shared by the index, formatting, and hotkey panes ── */
 
 .table-scroll { overflow-x: auto; }
+.table-scroll + p { margin-top: 14px; }
 .docs-pane table {
   width: 100%;
   border-collapse: collapse;
@@ -566,6 +567,25 @@ pre.entry-examples code {
   .docs-js .docs-sidebar[hidden] { display: none; }
   /* The head stays: the button beside "Contents" is the only route to the
      PDF, and hiding it here would take the feature away on phones. */
+}
+
+/* A phone has no room for three columns. Each setting becomes a name with its
+   default beside it, and what it does on the line below. */
+@media screen and (max-width: 600px) {
+  .settings-table, .settings-table tbody { display: block; }
+  .settings-table thead { display: none; }
+  .settings-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-soft, var(--line));
+  }
+  .settings-table tr:last-child { border-bottom: none; }
+  .docs-pane .settings-table th, .docs-pane .settings-table td { padding: 0; border: none; }
+  .docs-pane .settings-table tbody th[scope="row"] { white-space: normal; }
+  .settings-table td:nth-child(2)::before { content: "Default "; color: var(--dim); font-size: 0.85rem; }
+  .settings-table td:last-child { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

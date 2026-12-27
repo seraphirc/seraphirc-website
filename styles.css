@@ -294,6 +294,15 @@ select option { color: var(--text); background: var(--panel); }
 }
 html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-theme='ocean-breeze'],
                     [data-theme='sage'], [data-theme='sakura'], [data-theme='newsprint']) .crest { opacity: 0.11; }
+/* The home page has its pictures below, so there the crest is small enough
+   to stand whole in the space above them. */
+@media (min-width: 861px) {
+  .crest-frame-home .crest {
+    top: 4px;
+    left: min(calc(50% + 320px), calc(100% - 230px));
+    width: 220px;
+  }
+}
 /* Docs fills the middle of the page, so there the crest keeps to the
    right margin, and only where the margin is wide enough to show it. */
 .crest-frame-margin .crest { left: calc(50% + 590px); }
@@ -392,8 +401,17 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   .wordmark-name .wordmark-text { animation: none !important; }
 }
 
-/* Desktop screenshot. It follows the site theme, with a UI picker under it. */
-.shot { max-width: 880px; margin: 32px 0 0; }
+/* Screenshots: the desktop with the phone beside it. They follow the site
+   theme, with one UI picker under both. The columns share the width by each
+   picture's shape (width / height), so the two come out the same height. */
+.shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.845fr) minmax(0, 0.45fr);
+  gap: 14px 18px;
+  margin-top: 32px;
+}
+.shots .shot-controls { grid-column: 1 / -1; }
+.shot { margin: 0; }
 .shot a { display: block; border-radius: var(--radius); }
 .shot-image {
   display: block;
@@ -404,33 +422,42 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
 }
+/* One row the width of both pictures: the layout switch on the left, the
+   note about themes on the right. */
 .shot-controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px 28px;
-  margin-top: 14px;
+  color: var(--dim);
+  font-size: 0.9rem;
 }
 .shot-controls[hidden] { display: none; }
 .shot-choice {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 0.9rem;
 }
 /* Floated so the legend sits in the row with its options. */
 .shot-choice legend {
   float: left;
-  margin-right: 4px;
+  margin-right: 12px;
   padding: 0;
-  color: var(--dim);
 }
-.shot-choice label { position: relative; cursor: pointer; }
-.shot-choice input {
+.shot-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.shot-switch label { position: relative; cursor: pointer; }
+.shot-switch input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -439,20 +466,54 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   opacity: 0;
   cursor: pointer;
 }
-.shot-choice span {
+.shot-switch span {
   display: block;
-  padding: 4px 11px;
+  padding: 4px 16px;
   color: var(--muted);
-  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
-.shot-choice label:hover span { background: var(--panel-2); }
-.shot-choice input:checked + span {
+.shot-switch label:hover span { color: var(--text); }
+.shot-switch input:checked + span {
   color: var(--text);
   background: var(--raised);
-  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line-2);
 }
-.shot-choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shot-switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shot-note { margin: 0; }
+.shot-note span { color: var(--text); }
+.shot-note button {
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.shot-note button:hover { color: var(--accent-bright); }
+.phone-shot a,
+.phone-shot .shot-image { border-radius: 16px; }
+.phone-shot .shot-image { aspect-ratio: 1080 / 2400; }
+/* Too narrow for a row: the phone stands over the desktop's lower corner,
+   with the picker in the space it leaves. The margin is a share of the
+   phone's own width. */
+@media (max-width: 600px) {
+  .shots {
+    grid-template-columns: minmax(0, 1fr) min(40%, 170px);
+    gap: 0 12px;
+  }
+  .shots .shot { grid-column: 1 / -1; }
+  .shots .phone-shot {
+    grid-area: 2 / 2;
+    margin: -72% 8px 0 -8px;
+  }
+  .phone-shot .shot-image { box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5); }
+  .shots .shot-controls { grid-area: 2 / 1; align-self: start; margin-top: 14px; }
+  .shot-choice { display: block; }
+  .shot-choice legend { float: none; margin: 0 0 6px; }
+  .shot-switch span { padding: 4px 12px; }
+}
 
 .section {
   padding: 48px 0;
@@ -492,7 +553,7 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
 .downloads .files { color: var(--dim); }
 .small-print { color: var(--dim); font-size: 0.92rem; }
 
-/* Features: six cards for the headline features, then a sheet with a
+/* Features: nine cards for the headline features, then a sheet with a
    line for each of the rest. A row with more to say opens on a click. */
 .feature-cards {
   display: grid;
@@ -523,6 +584,13 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
 .feature-card h3 {
   margin-bottom: 6px;
   font-size: 1.05rem;
+}
+/* Marks a card for something only the desktop app has. */
+.feature-tag {
+  margin-left: 6px;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 .feature-card p {
   color: var(--muted);
@@ -584,19 +652,6 @@ html[data-theme]:is([data-theme='light'], [data-theme='solarized-light'], [data-
   color: var(--dim);
   font-size: 0.95rem;
 }
-
-/* Mobile */
-.mobile-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 40px;
-  align-items: start;
-}
-.phone-shot { width: 280px; max-width: 100%; margin: 0; }
-.phone-shot a,
-.phone-shot .shot-image { border-radius: 20px; }
-.phone-shot .shot-image { aspect-ratio: 1080 / 2400; }
-.phone-shot .shot-controls { justify-content: center; }
 
 /* News */
 .post {
@@ -1048,13 +1103,13 @@ html[data-theme='cyberpunk'] ::selection {
 
 @media (max-width: 860px) {
   .feature-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .feature-set { grid-template-columns: minmax(0, 1fr); }
   .feature-set h3 { padding-top: 6px; }
   .feature-row { grid-template-columns: minmax(0, 1fr); }
   .feature-detail { margin-left: 0; }
   .cap-set { grid-template-columns: minmax(0, 1fr); }
   .cap-set h3 { padding: 0 0 6px; }
-  .mobile-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .contact-list { grid-template-columns: minmax(0, 1fr); }
 }
 

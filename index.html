@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#192035">
     <!-- The one place to bump each release. The desktop client reads these to
          offer updates, and the download section fills in its version line from them. -->
-    <meta name="seraphirc:latest-version" content="6.0.47">
+    <meta name="seraphirc:latest-version" content="6.0.48">
     <meta name="seraphirc:release-date" content="2026-12-26">
     <meta name="seraphirc:download-url" content="https://www.seraphirc.chat/#download">
     <link rel="canonical" href="https://www.seraphirc.chat/">
@@ -201,7 +201,7 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261226-popout-1">
+    <link rel="stylesheet" href="styles.css?v=20261226-shots-5">
   </head>
   <body>
     <header class="site-header">
@@ -251,7 +251,7 @@
     </header>
 
     <!-- crest -->
-    <div class="crest-frame" aria-hidden="true">
+    <div class="crest-frame crest-frame-home" aria-hidden="true">
       <svg class="crest" viewBox="0 0 240 280" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">
         <path d="M40 26H200a16 16 0 0 1 16 16V126C216 194 172 236 120 260C68 236 24 194 24 126V42a16 16 0 0 1 16-16Z" stroke="var(--mark-2)" stroke-width="7"/>
         <g transform="translate(39.5 20) scale(1.75)" stroke-width="11">
@@ -272,30 +272,51 @@
             </span>
           </h1>
           <p class="intro-text">
-            An IRC client for Windows, macOS, Linux, iPhone, iPhone Duo, iPad and Android. Connect directly to a
-            network or through your Soju or ZNC bouncer. It has classic and modern layouts and
-            broad IRCv3 support.
+            We love IRC and wanted a client that felt at home on every device we use, so we made
+            one. SeraphIRC has replies, reactions, link previews and 22 themes, in a classic or
+            modern layout. It runs on Windows, macOS, Linux, iPhone, iPad and Android. Connect
+            directly or through your soju or ZNC bouncers.
           </p>
-          <figure class="shot" data-shot="desktop">
-            <a href="assets/screenshots/seraphirc-aura-modern.jpg?v=6.0.47" data-shot-link>
-              <img
-                class="shot-image"
-                src="assets/screenshots/seraphirc-aura-modern-1760.webp?v=6.0.47"
-                width="1760"
-                height="954"
-                fetchpriority="high"
-                alt="The SeraphIRC desktop client on Windows with the Aura theme and modern UI: a network tree with favorites, the #seraphirc channel, and its member list"
-                data-shot-image
-              >
-            </a>
-            <figcaption class="shot-controls" data-shot-controls hidden>
+          <div class="shots">
+            <figure class="shot" data-shot="desktop">
+              <a href="assets/screenshots/seraphirc-aura-modern.jpg?v=6.0.48" data-shot-link>
+                <img
+                  class="shot-image"
+                  src="assets/screenshots/seraphirc-aura-modern-1760.webp?v=6.0.48"
+                  width="1760"
+                  height="954"
+                  fetchpriority="high"
+                  alt="The SeraphIRC desktop client on Windows with the Aura theme and modern UI: a network tree with favorites, the #seraphirc channel, and its member list"
+                  data-shot-image
+                >
+              </a>
+            </figure>
+            <figure class="shot phone-shot" data-shot="phone">
+              <a href="assets/screenshots/seraphirc-phone-aura-modern.jpg?v=2.30" data-shot-link>
+                <img
+                  class="shot-image"
+                  src="assets/screenshots/seraphirc-phone-aura-modern-560.webp?v=2.30"
+                  width="560"
+                  height="1244"
+                  alt="SeraphIRC on an Android phone with the Aura theme and modern UI, showing the #seraphirc channel"
+                  data-shot-image
+                >
+              </a>
+            </figure>
+            <div class="shot-controls" data-shot-controls hidden>
               <fieldset class="shot-choice">
-                <legend>UI</legend>
-                <label><input type="radio" name="shot-ui" value="modern" checked><span>Modern</span></label>
-                <label><input type="radio" name="shot-ui" value="classic"><span>Classic</span></label>
+                <legend>Layout</legend>
+                <div class="shot-switch">
+                  <label><input type="radio" name="shot-ui" value="modern" checked><span>Modern</span></label>
+                  <label><input type="radio" name="shot-ui" value="classic"><span>Classic</span></label>
+                </div>
               </fieldset>
-            </figcaption>
-          </figure>
+              <p class="shot-note">
+                Shown in <span data-shot-theme>Aura</span>.
+                <button type="button" data-open-themes>Pick another theme</button> at the top of the page.
+              </p>
+            </div>
+          </div>
           <dialog class="image-lightbox shot-lightbox" aria-label="SeraphIRC screenshot" data-shot-dialog="desktop">
             <form method="dialog">
               <button class="lightbox-close" type="submit" aria-label="Close screenshot"></button>
@@ -304,19 +325,26 @@
               <img width="2560" height="1388" alt="" data-shot-full>
             </div>
           </dialog>
+          <dialog class="image-lightbox shot-lightbox phone-lightbox" aria-label="SeraphIRC phone screenshot" data-shot-dialog="phone">
+            <form method="dialog">
+              <button class="lightbox-close" type="submit" aria-label="Close screenshot"></button>
+            </form>
+            <div class="lightbox-frame">
+              <img width="1080" height="2400" alt="" data-shot-full>
+            </div>
+          </dialog>
           <script>
             // The screenshots follow the site's theme, and the buttons under
-            // each one pick the UI. A click pops the full-size copy out over
-            // the page. A click anywhere or Escape puts it back.
+            // them pick the UI for both. A click pops the full-size copy out
+            // over the page. A click anywhere or Escape puts it back.
             // Here rather than at the foot of the page, so a saved theme's
-            // picture is chosen before the default one is drawn. The phone's
-            // picture, further down, calls this too.
+            // pictures are chosen before the default ones are drawn.
             function followTheme(name, files, version, describe) {
               var root = document.documentElement;
               var figure = document.querySelector("[data-shot='" + name + "']");
               var image = figure.querySelector("[data-shot-image]");
               var link = figure.querySelector("[data-shot-link]");
-              var controls = figure.querySelector("[data-shot-controls]");
+              var controls = document.querySelector("[data-shot-controls]");
               var themes = document.getElementById("theme-select");
               function show() {
                 var theme = root.getAttribute("data-theme");
@@ -325,6 +353,7 @@
                 var ui = controls.querySelector("input:checked").value;
                 var base = "assets/screenshots/" + files.prefix + option.value + "-" + ui;
                 var large = base + ".jpg?v=" + version;
+                controls.querySelector("[data-shot-theme]").textContent = option.textContent;
                 if (link.getAttribute("href") === large) return;
                 link.href = large;
                 image.src = base + files.small + "?v=" + version;
@@ -358,9 +387,20 @@
               controls.hidden = false;
               show();
             }
-            followTheme("desktop", { prefix: "seraphirc-", small: "-1760.webp" }, "6.0.47", function (theme, ui) {
+            // The note under the pictures opens the header's theme picker. A
+            // browser that can't open it from here gets it focused instead.
+            document.querySelector("[data-open-themes]").addEventListener("click", function () {
+              var themes = document.getElementById("theme-select");
+              themes.focus({ focusVisible: true });
+              try { themes.showPicker(); } catch (e) {}
+            });
+            followTheme("desktop", { prefix: "seraphirc-", small: "-1760.webp" }, "6.0.48", function (theme, ui) {
               return "The SeraphIRC desktop client on Windows with the " + theme + " theme and " + ui +
                 " UI: a network tree with favorites, the #seraphirc channel, and its member list";
+            });
+            followTheme("phone", { prefix: "seraphirc-phone-", small: "-560.webp" }, "2.30", function (theme, ui) {
+              return "SeraphIRC on an Android phone with the " + theme + " theme and " + ui +
+                " UI, showing the #seraphirc channel";
             });
           </script>
         </div>
@@ -400,13 +440,13 @@
                 <tr>
                   <td>iPhone, iPhone Duo and iPad</td>
                   <td><a class="button" href="https://apps.apple.com/us/app/seraphirc/id6787119413">App Store</a></td>
-                  <td class="files">App Store mobile app (see <a href="#mobile">below</a>)</td>
+                  <td class="files">Installs and updates through the App Store</td>
                   <td class="price">$0.99</td>
                 </tr>
                 <tr>
                   <td>Android</td>
                   <td><a class="button" href="https://play.google.com/store/apps/details?id=chat.seraphirc.android&amp;pcampaignid=web_share">Google Play</a></td>
-                  <td class="files">Google Play mobile app (see <a href="#mobile">below</a>)</td>
+                  <td class="files">Installs and updates through Google Play</td>
                   <td class="price">Free</td>
                 </tr>
               </tbody>
@@ -427,33 +467,48 @@
           <ul class="feature-cards">
             <li class="feature-card" id="bouncers">
               <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
-              <h3>Soju and ZNC</h3>
-              <p>Import and manage your Soju networks from inside the client. Push notifications use <code>soju.im/webpush</code>. ZNC works too, including command forwarding.</p>
+              <h3>Made for bouncers</h3>
+              <p>Soju support runs deep. Manage your networks without leaving the app, catch up on what you missed and get push notifications on your phone. Read a channel at your desk and your phone knows. ZNC works great too.</p>
             </li>
             <li class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M12.5 9h5M12.5 12.5h5M12.5 16h3"/></svg>
-              <h3>Modern and Classic layouts</h3>
-              <p>Modern groups a run of messages under one name and avatar. Classic is the plain <code>[11:15] &lt;@nick&gt;</code> transcript.</p>
+              <h3>Classic or Modern</h3>
+              <p>Keep the <code>[11:15] &lt;@nick&gt;</code> view you've been reading for years, or go Modern with avatars and grouped messages. Switch whenever the mood strikes.</p>
             </li>
             <li class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
-              <h3>Built-in themes</h3>
-              <p>22 on desktop and 27 on mobile. Try the desktop ones with the picker at the top of this page. Clone one in the theme editor to make your own. Share it or download others on the <a href="/marketplace/">theme marketplace</a>.</p>
+              <h3>Themes for every taste</h3>
+              <p>22 on desktop and 27 on mobile. Try the desktop ones right now with the picker at the top of this page. Then make your own or grab one from the <a href="/marketplace/">theme marketplace</a>.</p>
+            </li>
+            <li class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c0 3-7 5-7 11a7 7 0 0 0 14 0c0-6-7-8-7-11z"/><path d="M12 9.5c0 2-3 2.800-3 5.500a3 3 0 0 0 6 0c0-2.700-3-3.500-3-5.500z"/></svg>
+              <h3>Works with Tor</h3>
+              <p>Connect through Tor or any SOCKS5 proxy. Link previews, images and uploads take the same route. If the proxy goes down, SeraphIRC won't quietly connect without it.</p>
             </li>
             <li class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3"/></svg>
-              <h3>Seraph Transfer and Seraph Chat</h3>
-              <p>Send a file or open a private conversation straight to another SeraphIRC user over mutually authenticated TLS 1.3. It works when you're both behind NAT and nothing is stored on a server. Desktop only.</p>
+              <h3>Seraph Transfer and Chat <span class="feature-tag">Desktop</span></h3>
+              <p>Send a file or have a private chat straight with another SeraphIRC user. It's encrypted the whole way, works even when you're both behind a router and leaves nothing on a server.</p>
             </li>
             <li class="feature-card">
               <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg>
-              <h3>Send Guard</h3>
-              <p>Asks first when a message looks like a mistake, like a password typed into a channel or a 40-line paste. Desktop only.</p>
+              <h3>Send Guard <span class="feature-tag">Desktop</span></h3>
+              <p>Everyone has almost pasted a password into a busy channel. Send Guard stops it and asks first. It catches giant pastes and messages headed for the wrong window too.</p>
             </li>
             <li class="feature-card">
-              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>
-              <h3>Nothing phones home</h3>
-              <p>You don't need an account and there's no cloud service. The client only talks to your networks.</p>
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 9l3 3-3 3M12.5 15.5H17"/></svg>
+              <h3>Bring your scripts <span class="feature-tag">Desktop</span></h3>
+              <p>SeraphIRC speaks the mIRC scripting language. Aliases, events, timers, popups and sockets are all here, and plenty of classic scripts run just as they are.</p>
+            </li>
+            <li class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 7H4.5A1.5 1.5 0 0 0 3 8.5v9A1.5 1.5 0 0 0 4.500 19h11a1.5 1.5 0 0 0 1.500-1.500V15"/><rect x="11" y="4" width="10" height="8.500" rx="1.5"/><path d="M11 7h10"/></svg>
+              <h3>Spread out <span class="feature-tag">Desktop</span></h3>
+              <p>Pull any channel or private chat into a window of its own. Park the busy ones on your second monitor and keep the main window for talking.</p>
+            </li>
+            <li class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="3" width="11" height="18" rx="2"/><path d="M10.5 18h3"/></svg>
+              <h3>Take it with you</h3>
+              <p>The iPhone, iPad and Android apps are laid out like the desktop one, so you already know your way around. Pick which networks can send you push notifications and leave the rest quiet.</p>
             </li>
           </ul>
 
@@ -463,32 +518,26 @@
               <ul class="feature-rows">
                 <li>
                   <div class="feature-row">
-                    <span class="feature-name">All your networks in one tree</span>
-                    <span class="feature-line">Direct networks and bouncer networks sit side by side.</span>
-                  </div>
-                </li>
-                <li>
-                  <div class="feature-row">
-                    <span class="feature-name">Direct connections</span>
-                    <span class="feature-line">Works fine without a bouncer too.</span>
-                  </div>
-                </li>
-                <li>
-                  <div class="feature-row">
-                    <span class="feature-name">IRCv3</span>
-                    <span class="feature-line">SASL, chat history, away-notify and plenty more. <a href="#ircv3">Full list below.</a></span>
+                    <span class="feature-name">Every network in one place</span>
+                    <span class="feature-line">Direct and bouncer networks sit side by side.</span>
                   </div>
                 </li>
                 <li>
                   <details class="feature-fold">
                     <summary>
                       <span class="feature-row">
-                        <span class="feature-name">Connection diagnostics</span>
-                        <span class="feature-line">See what went wrong when a connection or login fails.</span>
+                        <span class="feature-name">Certificate login</span>
+                        <span class="feature-line">Sign in with a certificate instead of a password.</span>
                       </span>
                     </summary>
-                    <p class="feature-detail">It shows what the server sent back and what the client thinks is going on.</p>
+                    <p class="feature-detail">SeraphIRC makes the certificate and registers it with NickServ for you. For networks you connect to directly.</p>
                   </details>
+                </li>
+                <li>
+                  <div class="feature-row">
+                    <span class="feature-name">IRCv3</span>
+                    <span class="feature-line">Every finished spec and a good few of the drafts. <a href="#ircv3">See the full list.</a></span>
+                  </div>
                 </li>
               </ul>
             </div>
@@ -501,7 +550,7 @@
                     <summary>
                       <span class="feature-row">
                         <span class="feature-name">Replies and reactions</span>
-                        <span class="feature-line">Answer a specific message or react to it with an emoji.</span>
+                        <span class="feature-line">Answer the right message or just send a thumbs up.</span>
                       </span>
                     </summary>
                     <p class="feature-detail">If the network can't show them, replies fall back to a plain <code>nick:</code> prefix and reactions can be sent as normal messages.</p>
@@ -511,11 +560,11 @@
                   <details class="feature-fold">
                     <summary>
                       <span class="feature-row">
-                        <span class="feature-name">Markdown and color</span>
-                        <span class="feature-line">Type markdown or tokens for bold, italics, code and colors.</span>
+                        <span class="feature-name">Log search</span>
+                        <span class="feature-line">Find that link from three weeks ago on any of your networks.</span>
                       </span>
                     </summary>
-                    <p class="feature-detail">Other clients see normal IRC formatting.</p>
+                    <p class="feature-detail">On a Soju bouncer that keeps logs, it even reaches back to before you installed SeraphIRC.</p>
                   </details>
                 </li>
                 <li>
@@ -523,34 +572,28 @@
                     <summary>
                       <span class="feature-row">
                         <span class="feature-name">Custom mentions</span>
-                        <span class="feature-line">Add your own words and phrases and they highlight like your nick. Desktop only.</span>
+                        <span class="feature-line">Get a ping for your project, your hometown or anything else you care about. Desktop and Android.</span>
                       </span>
                     </summary>
                     <p class="feature-detail">They get their own tray and notification toggle.</p>
                   </details>
                 </li>
                 <li>
+                  <div class="feature-row">
+                    <span class="feature-name">Markdown</span>
+                    <span class="feature-line">Type it the way you do everywhere else. It goes out as normal IRC formatting.</span>
+                  </div>
+                </li>
+                <li>
                   <details class="feature-fold">
                     <summary>
                       <span class="feature-row">
                         <span class="feature-name">Verified logins</span>
-                        <span class="feature-line">The query window shows whether someone logged in with SASL. A green check means verified.</span>
+                        <span class="feature-line">A green check in private chats shows they're logged in.</span>
                       </span>
                     </summary>
                     <p class="feature-detail">It also shows which account they logged in to.</p>
                   </details>
-                </li>
-                <li>
-                  <div class="feature-row">
-                    <span class="feature-name">Emoji and GIFs</span>
-                    <span class="feature-line">An emoji picker, plus GIPHY search with your own API key.</span>
-                  </div>
-                </li>
-                <li>
-                  <div class="feature-row">
-                    <span class="feature-name">Message redaction</span>
-                    <span class="feature-line">Take back a message you sent, on networks that support it.</span>
-                  </div>
                 </li>
               </ul>
             </div>
@@ -562,11 +605,11 @@
                   <details class="feature-fold">
                     <summary>
                       <span class="feature-row">
-                        <span class="feature-name">Uploads and DCC</span>
-                        <span class="feature-line">Upload files through your Soju bouncer, or send them directly with DCC.</span>
+                        <span class="feature-name">Uploads</span>
+                        <span class="feature-line">Drop a file on a window and the link lands in your message.</span>
                       </span>
                     </summary>
-                    <p class="feature-detail">Drag and drop and copy/paste both work.</p>
+                    <p class="feature-detail">Files go to your Soju bouncer, the network's own filehost or one you choose. DCC is here too when you'd rather send it directly.</p>
                   </details>
                 </li>
                 <li>
@@ -574,7 +617,7 @@
                     <summary>
                       <span class="feature-row">
                         <span class="feature-name">FiSH encryption</span>
-                        <span class="feature-line">Set a shared key for a channel or a person and messages are encrypted automatically.</span>
+                        <span class="feature-line">Set a key once and your messages to that person or channel are encrypted from then on.</span>
                       </span>
                     </summary>
                     <p class="feature-detail">Blowfish in CBC or ECB mode, compatible with HexChat, Konversation, Quassel, and mIRC.</p>
@@ -582,82 +625,6 @@
                 </li>
               </ul>
             </div>
-
-            <div class="feature-set">
-              <h3>Looks</h3>
-              <ul class="feature-rows">
-                <li>
-                  <div class="feature-row">
-                    <span class="feature-name">Atmosphere</span>
-                    <span class="feature-line">A slider for the clouds and stars behind the desktop client.</span>
-                  </div>
-                </li>
-                <li>
-                  <div class="feature-row">
-                    <span class="feature-name">Fonts and spacing</span>
-                    <span class="feature-line">Pick your interface and message fonts, icon size and how tightly things are packed.</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="mobile" aria-labelledby="mobile-title">
-        <div class="wrap mobile-grid">
-          <div>
-            <h2 id="mobile-title">On iOS and Android</h2>
-            <p>
-              Connect through your Soju or ZNC bouncer, or use Direct IRC on networks like Ergo
-              that keep you connected on their own.
-            </p>
-            <p>Push notifications can be set per network or per bouncer.</p>
-            <p>It's laid out like the desktop app, so you already know your way around.</p>
-            <p>
-              On iPad, and on iPhone Duo when it's unfolded, it fills the whole screen with your
-              networks and the chat side by side.
-            </p>
-            <p>
-              <a href="https://apps.apple.com/us/app/seraphirc/id6787119413">SeraphIRC on the App Store</a>
-              &middot; <a href="https://play.google.com/store/apps/details?id=chat.seraphirc.android&amp;pcampaignid=web_share">SeraphIRC on Google Play</a>
-            </p>
-          </div>
-          <div>
-            <figure class="shot phone-shot" data-shot="phone">
-              <a href="assets/screenshots/seraphirc-phone-aura-modern.jpg?v=2.30" data-shot-link>
-                <img
-                  class="shot-image"
-                  src="assets/screenshots/seraphirc-phone-aura-modern-560.webp?v=2.30"
-                  width="560"
-                  height="1244"
-                  loading="lazy"
-                  alt="SeraphIRC on an Android phone with the Aura theme and modern UI, showing the #seraphirc channel"
-                  data-shot-image
-                >
-              </a>
-              <figcaption class="shot-controls" data-shot-controls hidden>
-                <fieldset class="shot-choice">
-                  <legend>UI</legend>
-                  <label><input type="radio" name="phone-shot-ui" value="modern" checked><span>Modern</span></label>
-                  <label><input type="radio" name="phone-shot-ui" value="classic"><span>Classic</span></label>
-                </fieldset>
-              </figcaption>
-            </figure>
-            <dialog class="image-lightbox shot-lightbox phone-lightbox" aria-label="SeraphIRC phone screenshot" data-shot-dialog="phone">
-              <form method="dialog">
-                <button class="lightbox-close" type="submit" aria-label="Close screenshot"></button>
-              </form>
-              <div class="lightbox-frame">
-                <img width="1080" height="2400" alt="" data-shot-full>
-              </div>
-            </dialog>
-            <script>
-              followTheme("phone", { prefix: "seraphirc-phone-", small: "-560.webp" }, "2.30", function (theme, ui) {
-                return "SeraphIRC on an Android phone with the " + theme + " theme and " + ui +
-                  " UI, showing the #seraphirc channel";
-              });
-            </script>
           </div>
         </div>
       </section>

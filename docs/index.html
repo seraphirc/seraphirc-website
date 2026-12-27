@@ -50,7 +50,7 @@
       })();
     </script>
     <link rel="stylesheet" href="/styles.css?v=20261225-nosky-1">
-    <link rel="stylesheet" href="/docs/docs.css?v=20260928-scripts-1">
+    <link rel="stylesheet" href="/docs/docs.css?v=20261226-settings-1">
   </head>
   <body>
     <header class="site-header">
@@ -222,6 +222,7 @@
               <summary>Network</summary>
               <ul class="pagelist">
                 <li><a href="#bouncer-profiles">Bouncer Profiles</a></li>
+                <li><a href="#ctcp-responses">CTCP Responses</a></li>
                 <li><a href="#dcc-transfers">DCC Transfers</a></li>
                 <li><a href="#proxy">Proxy</a>
                   <ul class="subpages">
@@ -485,7 +486,7 @@
                   <tr><th scope="row"><a href="#files">File transfer</a></th><td>Filehost uploads, classic DCC, and Seraph Transfer, an encrypted peer to peer send between SeraphIRC users that works from behind a bouncer and behind NAT.</td></tr>
                   <tr><th scope="row"><a href="#encryption">Encryption</a></th><td>FiSH message encryption compatible with HexChat, Konversation, Quassel, and mIRC. Set a shared key and a conversation encrypts automatically, with lock indicators showing exactly what was protected.</td></tr>
                   <tr><th scope="row"><a href="#theme">Appearance</a></th><td>A collection of prebuilt themes, a theme editor, and imports from the community <a href="/marketplace/">marketplace</a>.</td></tr>
-                  <tr><th scope="row">Privacy</th><td>No analytics, no account requirement, no cloud dependency. The client talks to your networks and nothing else.</td></tr>
+                  <tr><th scope="row">Privacy</th><td>No account and no ads. The desktop app has no analytics. The mobile apps add to a monthly user count that isn't linked to you. See the <a href="/privacy/">privacy policy</a>.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -597,6 +598,17 @@
               reconnecting instead of trying forever. The connection pill and
               connection health say which login was rejected, with a button to edit
               the network.
+            </p>
+
+            <h3 id="not-joined">Channels you could not join</h3>
+            <p>
+              Sometimes a server will not let you into a channel. On a direct
+              connection that channel is dimmed in the treebar with a small ring.
+              Open it and press <strong>Join Channel</strong> to try again. If the
+              server gave a reason you will see it in the channel.
+            </p>
+            <p>
+              SeraphIRC asks for the channel again the next time you connect.
             </p>
 
             <h3 id="on-connect-commands">On-connect commands</h3>
@@ -1061,7 +1073,7 @@
               it in.
             </p>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Toolbar logo follows theme</th><td><code>on</code></td><td>Tints the toolbar logo with your theme's colors.</td></tr>
@@ -1077,26 +1089,12 @@
             </div>
 
             <h3>Window</h3>
-            <p>
-              <strong>Chrome style</strong> sets how the surfaces around your theme
-              are dressed. <strong>Glow &amp; Gradients</strong>, the default, adds
-              gradient panels, outlines, and a soft glow. <strong>No Glow</strong>
-              draws the same interface with plain fills, and colors the title bar of
-              the floating window you are using while the others are dimmed.
-            </p>
-            <p>
-              <strong>Window controls</strong> sets the buttons on channel, query,
-              and status windows: Auto, macOS, or Linux. The app's own title bar is
-              not affected.
-            </p>
-            <div class="docs-note">
-              Both are looks only. Your theme colors are the same under either, and
-              either can be used on any system.
-            </div>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
+                  <tr><th scope="row">Chrome style</th><td>Glow &amp; Gradients</td><td>How the surfaces around your theme are dressed. <strong>Glow &amp; Gradients</strong> adds gradient panels, outlines, and a soft glow. <strong>No Glow</strong> draws the same interface with plain fills. It also colors the title bar of the floating window you are using and dims the others.</td></tr>
+                  <tr><th scope="row">Window controls</th><td>Auto</td><td>The buttons on channel, query, and status windows: Auto, macOS, or Linux. The app's own title bar is not affected.</td></tr>
                   <tr id="theme-gradient-brightness"><th scope="row">Gradient brightness</th><td>35</td><td>How strong the gradients on the bars and side panels are. Presets for Flat, Subtle, Medium, and Full. Not used with No Glow.</td></tr>
                   <tr><th scope="row">Compact toolbar</th><td><code>off</code></td><td>Packs the toolbar into one dense row and shrinks the connection pill to a status light. Hover and click work as before.</td></tr>
                   <tr><th scope="row">Seamless maximize</th><td><code>on</code></td><td>A maximized window drops its title bar. The topic line shows the name and details the title bar carried.</td></tr>
@@ -1107,6 +1105,10 @@
                   <tr><th scope="row">Composer highlight</th><td>100</td><td>The outline around the message box while you type. Presets for None, Subtle, and Solid.</td></tr>
                 </tbody>
               </table>
+            </div>
+            <div class="docs-note">
+              Chrome style and Window controls are looks only. Your theme colors stay
+              the same and every choice works on any system.
             </div>
             <div class="docs-note">
               With seamless maximize there is no close or restore control on the
@@ -1136,14 +1138,15 @@
 
             <h3>Fonts</h3>
             <p>
-              The interface font and the message font are set separately, family and
-              size each. Both start at Noto Sans Mono at 14px, which comes with
-              SeraphIRC. You can also pick any font installed on your system.
+              Noto Sans Mono comes with SeraphIRC. You can also pick any font
+              installed on your system.
             </p>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
+                  <tr><th scope="row">Interface font</th><td>Noto Sans Mono, 14px</td><td>The font and size for menus, side panels, and settings.</td></tr>
+                  <tr><th scope="row">Message font</th><td>Noto Sans Mono, 14px</td><td>The font and size for the chat itself.</td></tr>
                   <tr><th scope="row">Bold nicknames</th><td><code>on</code></td><td>Draws nicknames in bold.</td></tr>
                   <tr><th scope="row">Color nicknames in messages</th><td><code>on</code></td><td>A nickname mentioned in a message takes that person's color.</td></tr>
                 </tbody>
@@ -1152,12 +1155,12 @@
 
             <h3>Spacing</h3>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Setting</th><th>Choices</th><th>What it moves</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Messages</th><td>Default, Comfortable, Roomy</td><td>Space between messages in the transcript.</td></tr>
-                  <tr><th scope="row">Member list and treebar</th><td>Default, Comfortable, Roomy</td><td>Space between names and rows in the side panels.</td></tr>
-                  <tr><th scope="row">Icon size</th><td>Normal, Large, Huge</td><td>Toolbar and menu icons. Larger sizes also get larger click targets.</td></tr>
+                  <tr><th scope="row">Messages</th><td>Default</td><td>Space between messages in the transcript. Default, Comfortable, or Roomy.</td></tr>
+                  <tr><th scope="row">Member list and treebar</th><td>Default</td><td>Space between names and rows in the side panels. Default, Comfortable, or Roomy.</td></tr>
+                  <tr><th scope="row">Icon size</th><td>Normal</td><td>Toolbar and menu icons: Normal, Large, or Huge. Larger sizes also get larger click targets.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1173,82 +1176,65 @@
             </p>
 
             <h3>Transcript and composer</h3>
+            <p>
+              Classic and Modern each remember their own Enhanced composer choice.
+              The rest of this table is shared by both.
+            </p>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Layout</th><th>Draws</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Classic</th><td>The traditional IRC layout. Timestamp, nickname, and message on one line.</td></tr>
-                  <tr><th scope="row">Modern</th><td>The default. Nickname and time above the message, with consecutive messages from one person grouped under a single header.</td></tr>
+                  <tr id="layout-transcript"><th scope="row">Layout</th><td>Modern</td><td><strong>Modern</strong> puts the nickname and time above the message and groups consecutive messages from one person under a single header. <strong>Classic</strong> is the traditional IRC layout with the timestamp, nickname, and message on one line.</td></tr>
+                  <tr id="layout-topic-bar"><th scope="row">Topic bar style</th><td>Rounded</td><td><strong>Rounded</strong> is a card just inside the window's edges, and the side panels curve where they meet the chat. <strong>Straight</strong> has square corners and runs the full width.</td></tr>
+                  <tr id="layout-enhanced-composer"><th scope="row">Enhanced composer</th><td><code>on</code></td><td>A formatting bar above the message box with buttons for bold, italic, underline, strikethrough, code, spoilers, and color. Hidden when Automatic text formatting is off under <a href="#messages">Messages</a>.</td></tr>
+                  <tr id="layout-live-formatting"><th scope="row">Live formatting</th><td><code>on</code></td><td>Shows bold, colors, code, and the rest as they will look while you type. Experimental. Needs the enhanced composer.</td></tr>
+                  <tr id="layout-hover-actions"><th scope="row">Hover on message for actions</th><td><code>off</code></td><td>Reply, React, Quote, Copy, and Redact on a small bar when you point at a message. The same actions are always in the right-click menu.</td></tr>
                 </tbody>
               </table>
             </div>
-            <p id="layout-topic-bar">
-              <strong>Topic bar style</strong> applies to both layouts.
-              <strong>Rounded</strong>, the default, is a card just inside the
-              window's edges, and the side panels curve where they meet the chat.
-              <strong>Straight</strong> has square corners and runs the full width.
-            </p>
             <p>
-              Each layout keeps its own choices below, and the page shows the ones
-              for the layout in use.
+              The composer's buttons insert the same markers you would type by hand
+              (see <a href="#formatting">Text Formatting</a>). Press one again on
+              styled text to remove the style.
             </p>
-            <p>
-              <strong>Enhanced composer</strong> puts a formatting bar above the
-              message box with buttons for bold, italic, underline, strikethrough,
-              code, spoilers, and color. On by default in both layouts. The
-              buttons insert the same markers you would type by hand
-              (see <a href="#formatting">Text Formatting</a>), and pressing one again
-              on styled text removes the style. The bar follows Automatic text
-              formatting under <a href="#messages">Messages</a>, and is hidden when
-              that is off.
-            </p>
-            <p>
-              <strong>Live formatting</strong> shows bold, colors, code, and the rest
-              as they will look while you type. Experimental, and it needs the
-              enhanced composer.
-            </p>
-            <p>
-              <strong>Alternate line shading</strong> (Classic) draws every other
-              message on a faint band, so a long line is easy to follow. Off by
-              default.
-            </p>
-            <p id="layout-remove-divider">
-              <strong>Remove divider in chat transcript</strong> (Classic) takes out
-              the line between names and messages. Each message sits right after its
-              name, as in older IRC clients. Off by default.
-            </p>
-            <p>
-              <strong>Enhanced colors and dividers</strong> (Modern) adds a rail and
-              gradient in each speaker's color, and dividers where a conversation
-              went quiet. Off by default. With it on, <strong>Message highlight
-              rail</strong>, <strong>Message color gradient</strong>, and
-              <strong>Show activity duration gap</strong> can each be turned off on
-              their own.
-            </p>
-            <p id="layout-edge-styles">
-              <strong>Rail style</strong> and <strong>Gradient shape</strong> sit
-              under the rail and the gradient. Each is <strong>Rounded</strong> by
-              default, or <strong>Straight</strong> for square ends.
-            </p>
-            <p id="layout-textures">
-              <strong>Chat texture</strong> and <strong>Treebar and nicklist
-              textures</strong> are under it too. They add a faint dot pattern
-              behind the messages and the side panels. Both are off by default.
-            </p>
-            <p id="layout-hover-actions">
-              <strong>Hover on message for actions</strong> shows Reply, React,
-              Quote, Copy, and Redact on a small bar when you point at a message.
-              Off by default. The same actions are always in the right-click menu.
-            </p>
+
+            <h4>Classic only</h4>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr id="layout-line-shading"><th scope="row">Alternate line shading</th><td><code>off</code></td><td>Every other message on a faint band, so a long line is easy to follow.</td></tr>
+                  <tr id="layout-remove-divider"><th scope="row">Remove divider in chat transcript</th><td><code>off</code></td><td>Takes out the line between names and messages. Each message sits right after its name, as in older IRC clients.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Modern only</h4>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr id="layout-enhanced-colors"><th scope="row">Enhanced colors and dividers</th><td><code>off</code></td><td>Color and dividers for the Modern transcript. The rest of this table needs it on.</td></tr>
+                  <tr><th scope="row">Message highlight rail</th><td><code>on</code></td><td>A rail beside each message in the speaker's color.</td></tr>
+                  <tr id="layout-edge-styles"><th scope="row">Rail style</th><td>Rounded</td><td><strong>Rounded</strong> or <strong>Straight</strong> ends on the rail.</td></tr>
+                  <tr><th scope="row">Message color gradient</th><td><code>on</code></td><td>A gradient behind each message in the speaker's color.</td></tr>
+                  <tr><th scope="row">Gradient shape</th><td>Rounded</td><td><strong>Rounded</strong> or <strong>Straight</strong> ends on the gradient.</td></tr>
+                  <tr><th scope="row">Show activity duration gap</th><td><code>on</code></td><td>A divider where a conversation went quiet.</td></tr>
+                  <tr id="layout-textures"><th scope="row">Chat texture</th><td><code>off</code></td><td>A faint dot pattern behind the messages.</td></tr>
+                  <tr><th scope="row">Treebar and nicklist textures</th><td><code>off</code></td><td>The same dot pattern behind the side panels.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <h3>Treebar and member list</h3>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr id="layout-favorites"><th scope="row">Favorites in treebar</th><td><code>on</code></td><td>Your <a href="#channels">favorite channels and queries</a> in a card above your networks. Off, they stay a click away from the star in the toolbar.</td></tr>
                   <tr id="layout-compact-treebar"><th scope="row">Compact treebar</th><td><code>off</code></td><td>Networks as a classic tree of folders. Click a network to open its server window. Its <strong>...</strong> button or a right-click opens its actions.</td></tr>
                   <tr id="layout-network-icons"><th scope="row">Network icons</th><td><code>on</code></td><td>The icon a network provides, beside its name. Off, every network shows the generic icon.</td></tr>
+                  <tr id="layout-unread-counts"><th scope="row">Show unread counts</th><td><code>on</code></td><td>The number at the end of an unread channel or query. Off, only the window name is highlighted.</td></tr>
                   <tr><th scope="row">Userlist control panel</th><td><code>on</code></td><td>Action buttons under the member list. Click a name, then a button. Starts with Query, Mention, Whois, Seraph Xfer, Op, DeOp, Kick, and Ban. Right-click a button to reassign it, add more, or remove it.</td></tr>
                   <tr><th scope="row">Server latency graphs</th><td><code>on</code></td><td>Round trip time to the IRC server, in the sidebar. Hover for each sample and the minimum, average, and maximum. Off, nothing is sent to measure it.</td></tr>
                   <tr><th scope="row">Show in the member list</th><td><code>off</code></td><td>Puts the latency graph in the member list as well.</td></tr>
@@ -1291,10 +1277,14 @@
               highlighted. <code>Ctrl+Shift+Tab</code> steps back and
               <code>Esc</code> cancels. It is <code>Ctrl</code> on macOS too.
             </p>
-            <p>
-              <strong>Recent buffers</strong> sets how many it shows, from 2 to 10.
-              The default is 10.
-            </p>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr id="layout-recent-buffers"><th scope="row">Recent buffers</th><td>10</td><td>How many buffers it shows, from 2 to 10.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               Buffer Recall works alongside the
               <a href="#hotkeys">Quick Switcher</a> and is not the same thing. The
@@ -1326,22 +1316,25 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
 
             <h3>The switches</h3>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Enable desktop notifications</th><td><code>off</code></td><td>System pop-ups. These only fire when the buffer is not focused, so the window you are reading never pops at you.</td></tr>
-                  <tr><th scope="row">Enable sounds</th><td><code>on</code></td><td>The alert chime. Plays even when the buffer is not focused.</td></tr>
-                  <tr><th scope="row">Notify on private messages</th><td><code>on</code></td><td>Alerts for queries and direct messages.</td></tr>
-                  <tr><th scope="row">Notify on nick mentions</th><td><code>on</code></td><td>Alerts when your nick appears in a channel.</td></tr>
-                  <tr><th scope="row">Notify on custom mentions</th><td><code>on</code></td><td>Alerts for your <a href="#custom-mentions">Custom Mentions</a>.</td></tr>
+                  <tr><th scope="row">Desktop notifications</th><td><code>off</code></td><td>System pop-ups. These only fire when the buffer is not focused, so the window you are reading never pops at you.</td></tr>
+                  <tr><th scope="row">Sounds</th><td><code>on</code></td><td>The alert chime. Plays even when the buffer is not focused.</td></tr>
+                  <tr><th scope="row">Private messages</th><td><code>on</code></td><td>Alerts for queries and direct messages.</td></tr>
+                  <tr><th scope="row">Nick mentions</th><td><code>on</code></td><td>Alerts when your nick appears in a channel.</td></tr>
+                  <tr><th scope="row">Custom mentions</th><td><code>on</code></td><td>Alerts for your <a href="#custom-mentions">Custom Mentions</a>.</td></tr>
                   <tr><th scope="row">Mute alerts from bots</th><td><code>off</code></td><td>No sounds, pop-ups, or @ inbox entries from anyone the network marks as a bot. Their messages still appear and still count as unread. To hide bots entirely, see the <a href="#ignore-list">Ignore List</a>.</td></tr>
                 </tbody>
               </table>
             </div>
+
+            <h3>Alert sounds</h3>
             <p>
-              The same page has a Preview button that plays the bundled notification
-              sound, so you can check it is audible without waiting for someone to
-              talk to you.
+              Every alert has its own row under <strong>Sounds</strong> on the same
+              page. Each row has buttons to play the sound, choose a file of your
+              own, and go back to the default. Files can be WAV, MP3, or OGG, up to
+              1 MB.
             </p>
 
             <h3>What never alerts</h3>
@@ -1356,8 +1349,8 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
             <p>
               <a href="#dcc-transfers">DCC</a> and
               <a href="#seraph-transfer">Seraph Transfer</a> starting and finishing,
-              and Seraph Chat invites, ride the same Enable sounds switch. Each one is announced
-              once, so a progress tick cannot chime twice.
+              and Seraph Chat invites, follow the same <strong>Sounds</strong> switch. Each one is
+              announced once, so a progress tick cannot chime twice.
             </p>
 
             <h3>The mentions inbox</h3>
@@ -1368,8 +1361,8 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
             </p>
 
             <div class="docs-note">
-              Desktop notifications are off out of the box. The first time you turn
-              them on, the operating system may ask for permission.
+              The first time you turn on Desktop notifications, the operating system may
+              ask for permission.
             </div>
           </article>
 
@@ -1381,6 +1374,21 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               Settings</strong> to tune one channel or query on its own.
             </p>
 
+            <h3>Settings</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Buffer Alerts</th><td>Mentions only</td><td>Pop-ups and sounds for this buffer.</td></tr>
+                  <tr><th scope="row">Buffer Activity</th><td>Normal</td><td>Unread and highlight indicators in the buffer list.</td></tr>
+                  <tr><th scope="row">Focus Mode</th><td>Off</td><td>Channels only. Cuts visual noise in the transcript.</td></tr>
+                  <tr><th scope="row">Scrollback</th><td>1000</td><td>How many messages this buffer keeps on screen, from 100 to 5000.</td></tr>
+                  <tr><th scope="row">Enable Logging</th><td><code>on</code></td><td>Saves new messages in this buffer to the local log database. Turning it off leaves logs already saved alone. See <a href="#chat-logging">Chat Logging</a>.</td></tr>
+                  <tr><th scope="row">Monitor Channel</th><td><code>off</code></td><td>Channels only. Also sends this channel to the Monitor Feed.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
             <h3>Buffer Alerts</h3>
             <p>Pop-ups and sounds for this buffer.</p>
             <div class="table-scroll">
@@ -1388,7 +1396,7 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
                 <thead><tr><th>Option</th><th>Effect</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">All messages</th><td>Every line in the buffer alerts.</td></tr>
-                  <tr><th scope="row">Mentions only</th><td>The default. Only your nick.</td></tr>
+                  <tr><th scope="row">Mentions only</th><td>Only your nick.</td></tr>
                   <tr><th scope="row">Off</th><td>Silent.</td></tr>
                 </tbody>
               </table>
@@ -1400,7 +1408,7 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               <table>
                 <thead><tr><th>Option</th><th>Effect</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Normal</th><td>The default. Unread and highlight both show.</td></tr>
+                  <tr><th scope="row">Normal</th><td>Unread and highlight both show.</td></tr>
                   <tr><th scope="row">Mentions only</th><td>The row lights up for your nick and nothing else.</td></tr>
                   <tr><th scope="row">Muted</th><td>No indicator at all.</td></tr>
                 </tbody>
@@ -1423,7 +1431,7 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               <table>
                 <thead><tr><th>Option</th><th>Effect</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Off</th><td>The default. Everything is shown.</td></tr>
+                  <tr><th scope="row">Off</th><td>Everything is shown.</td></tr>
                   <tr><th scope="row">Hide joins/parts/quits</th><td>Presence noise is hidden, messages are not.</td></tr>
                   <tr><th scope="row">Auto-hide in busy channels</th><td>The same, but only once the channel passes 50 members.</td></tr>
                 </tbody>
@@ -1443,19 +1451,6 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               only if <a href="#chat-logging">logging</a> is on for that channel.
               Anything said from now on arrives there with logging off too.
             </div>
-
-            <h3>Scrollback</h3>
-            <p>
-              How many messages this buffer keeps on screen. The default is 1000,
-              and it accepts anything from 100 to 5000.
-            </p>
-
-            <h3>Enable Logging</h3>
-            <p>
-              On by default. Turning it off stops new messages in this buffer being
-              saved to the local log database. Logs already saved are left alone. See
-              <a href="#chat-logging">Chat Logging</a>.
-            </p>
           </article>
 
           <!-- ══ Chatting ════════════════════════════════════════════════ -->
@@ -1499,21 +1494,22 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               <code>Settings &gt; Chatting &gt; Autocomplete</code>.
             </p>
 
-            <h3>Autocomplete recently active nicks first</h3>
-            <p>
-              Off by default. Turn it on and <code>Tab</code> offers the people who
-              spoke most recently in the channel first, newest first. Everyone else
-              follows in nick list order.
-            </p>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Recently active nicks first</th><td><code>off</code></td><td><code>Tab</code> offers the people who spoke most recently in the channel first, newest first. Everyone else follows in nick list order. Off follows the nick list.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               Speaking means sending a message or a <code>/me</code> action. Joins,
-              parts and nick changes don't count, and people who have left the channel
-              are skipped. With the option off, <code>Tab</code> follows the order of
-              the nick list.
+              parts and nick changes don't count, and people who have left the
+              channel are skipped.
             </p>
             <p>
-              On iPhone and iPad the same setting orders the nick suggestions above
-              the composer.
+              On iPhone, iPad, and Android the same setting orders the nick suggestions
+              above the composer.
             </p>
           </article>
 
@@ -1526,6 +1522,17 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               uploaded. The controls live in
               <code>Settings &gt; Chatting &gt; Chat Logging</code>.
             </p>
+
+            <h3>Settings</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Log new buffers</th><td><code>on</code></td><td>Saves messages in buffers you open from now on. Channels, queries, and server windows that already exist keep the setting they have.</td></tr>
+                  <tr><th scope="row">Connection status lines</th><td><code>off</code></td><td>Writes Connecting, Connected, and Connection lost lines into your open buffers. They are never saved to your chat logs and are gone after a restart.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <h3>Where it goes</h3>
             <p>
@@ -1540,14 +1547,6 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               time you launch.
             </p>
 
-            <h3>Log New Buffers</h3>
-            <p>
-              On by default. The switch sets the default for <em>new</em> buffers
-              only. Channels, queries, and server windows that already exist keep
-              whatever setting they have, so switching it off does not retroactively
-              silence anything you are already in.
-            </p>
-
             <h3>Per buffer</h3>
             <p>
               Every buffer carries its own Enable Logging switch under
@@ -1560,15 +1559,6 @@ gnome-extensions install steal-my-focus-window*.zip</code></pre>
               already saved stay saved until you clear them. See
               <a href="#exporting-logs">Exporting and Clearing</a>.
             </div>
-
-            <h3>Connection Status Lines</h3>
-            <p>
-              <strong>Connection status lines</strong> is on by default and
-              writes lines like Connecting and Connection lost into your open buffers
-              when a network connects or drops. They are never saved to your chat
-              logs and they go when the app restarts. Turn it off on a machine that
-              sleeps a lot and the transcripts stay clean.
-            </p>
 
             <h3>Not the same as diagnostics</h3>
             <p>
@@ -1801,20 +1791,21 @@ server/Libera/server.log</code></pre>
             </p>
             <p>
               A message containing one is highlighted and collected in the Custom
-              Mentions tray beside the @ inbox. Matching ignores case and looks for
-              whole words, so "cat" does not match "concatenate".
+              Mentions tray beside the @ inbox. A word or phrase ignores case and
+              matches whole words, so "cat" does not match "concatenate".
             </p>
             <p>
               Select a mention in the list to set its options:
             </p>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Network</th><td>All networks, or only one.</td></tr>
-                  <tr><th scope="row">Channels</th><td>Only these channels. Leave empty for every channel and private chat.</td></tr>
-                  <tr><th scope="row">Color</th><td>The highlight color, or the theme's highlight.</td></tr>
-                  <tr><th scope="row">Sound</th><td>The Custom mention sound, no sound, or a file of your own.</td></tr>
+                  <tr><th scope="row">Match</th><td>Word or phrase</td><td><strong>Word or phrase</strong>, or <strong>Pattern</strong> to match with a regular expression. A pattern can also match case.</td></tr>
+                  <tr><th scope="row">Network</th><td>All networks</td><td>All networks, or only one.</td></tr>
+                  <tr><th scope="row">Channels</th><td>Empty</td><td>Only these channels. Leave empty for every channel and private chat.</td></tr>
+                  <tr><th scope="row">Color</th><td>Theme highlight</td><td>The highlight color, or the theme's highlight.</td></tr>
+                  <tr><th scope="row">Sound</th><td>Custom mention sound</td><td>The Custom mention sound, no sound, or a file of your own.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1824,9 +1815,19 @@ server/Libera/server.log</code></pre>
               another network.
             </p>
             <p>
-              Alerts follow <strong>Notify on custom mentions</strong> in
+              Alerts follow <strong>Custom mentions</strong> in
               <a href="#alerts">Sounds and Alerts</a>.
             </p>
+
+            <h3>Quiet time</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">After a custom mention alerts</th><td>2 seconds</td><td>Later ones in the same channel wait this long before alerting again. Up to 15 seconds, or no quiet time. They still highlight, reach the tray, and count as unread.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </article>
 
           <article class="docs-pane" id="ignore-list" data-pane>
@@ -1893,14 +1894,14 @@ server/Libera/server.log</code></pre>
             </p>
 
             <h3>Bots</h3>
-            <p>
-              The Bots section at the top of the page holds one switch,
-              <strong>Automatically ignore bots</strong>, off by default. Turn it
-              on and every user the network identifies as a bot is filtered the
-              way an ignore entry is: channel messages, private messages,
-              notices, and mentions. It applies on every network, on this device
-              only, and it never syncs.
-            </p>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Ignore bots automatically</th><td><code>off</code></td><td>Hides channel messages, private messages, notices, and mentions from every user the network identifies as a bot. It applies on every network, on this device only, and never syncs.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               SeraphIRC learns who is a bot from the network itself, from the
               bot flag servers attach to messages and to WHO and WHOIS answers.
@@ -1965,12 +1966,12 @@ server/Libera/server.log</code></pre>
 
             <h3>Settings</h3>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Render IRC avatars</th><td>Shows other people's avatars instead of identicons. Off by default, because each image loads from a server its owner chose, which sees your IP address.</td></tr>
-                  <tr><th scope="row">Global Metadata</th><td>Published on every network.</td></tr>
-                  <tr><th scope="row">Server Metadata</th><td>A value for one network, used there instead of the global one.</td></tr>
+                  <tr><th scope="row">Global Metadata</th><td>Empty</td><td>Published on every network.</td></tr>
+                  <tr><th scope="row">Server Metadata</th><td>Empty</td><td>A value for one network, used there instead of the global one.</td></tr>
+                  <tr><th scope="row">Show IRC avatars</th><td><code>off</code></td><td>Shows other people's avatars instead of identicons. Modern draws them in the transcript and the user list. Classic draws them only in the user info panel. Each image loads from a server its owner chose, which sees your IP address.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1995,7 +1996,7 @@ server/Libera/server.log</code></pre>
 
             <h3>Sending</h3>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Automatic text formatting</th><td>Markdown and tokens</td><td>Applies <a href="#formatting">formatting syntax</a> to messages, <code>/me</code>, <code>/msg</code>, and <code>/notice</code>. Choose disabled, markdown, or markdown and tokens.</td></tr>
@@ -2008,7 +2009,7 @@ server/Libera/server.log</code></pre>
 
             <h3>In the transcript</h3>
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Timestamps</th><td><code>on</code></td><td>The time beside each message. Display only. Logged messages always keep their time.</td></tr>
@@ -2029,14 +2030,21 @@ server/Libera/server.log</code></pre>
               Kicks and topic changes always show, and a channel's
               <a href="#buffer-settings">focus mode</a> still applies.
             </p>
+
+            <h3>On iPhone, iPad, and Android</h3>
             <p>
-              On iPhone and iPad the same page has automatic text formatting, typing
-              indicators, link previews, reactions, Redaction visibility, and Show,
-              Summarize, or Hide for joins and parts. Tap a summary line to expand it,
-              and tap a deleted message to see what it said.
-              <strong>Preserve keyboard</strong>, off by default, keeps the keyboard
-              up after you send a message.
+              The same page has most of these settings. Tap a summary line to expand
+              it, and tap a deleted message to see what it said. It also has one
+              setting of its own.
             </p>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Preserve keyboard</th><td><code>on</code></td><td>Keeps the keyboard up after you send a message.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </article>
 
           <article class="docs-pane" id="notify-list" data-pane>
@@ -2094,9 +2102,17 @@ server/Libera/server.log</code></pre>
               Send Guard holds a message and asks first when it looks like a mistake
               IRC cannot undo: a password heading for a channel, or a message heading
               for the wrong window. It lives at
-              <code>Settings &gt; Chatting &gt; Send Guard</code> and is on by
-              default.
+              <code>Settings &gt; Chatting &gt; Send Guard</code>.
             </p>
+
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Send Guard</th><td><code>on</code></td><td>The main switch. Off turns off every check on <a href="#send-guard-rules">What It Checks</a>.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <h3>Nothing leaves your computer</h3>
             <p>
@@ -2154,17 +2170,27 @@ server/Libera/server.log</code></pre>
               Turning a category off turns off everything inside it.
             </p>
 
+            <h3>Settings</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Secrets Guard</th><td><code>on</code></td><td>Holds messages that look like passwords, API keys, private keys, or connection strings before they reach a channel.</td></tr>
+                  <tr><th scope="row">High-entropy tokens</th><td><code>on</code></td><td>Part of Secrets Guard. Holds long random looking text that matches no known key format, in every channel and every query.</td></tr>
+                  <tr><th scope="row">Misdirected messages</th><td><code>on</code></td><td>Holds a message addressed to somebody who is not in this channel, or one that starts with a command word missing its slash, like <code>msg bob ...</code>.</td></tr>
+                  <tr><th scope="row">Short messages in big channels</th><td><code>off</code></td><td>Part of Misdirected messages. Holds short messages containing "you" in a big channel, guessing they were meant for one person. Expect it to be wrong sometimes.</td></tr>
+                  <tr><th scope="row">Large pastes and truncation</th><td><code>on</code></td><td>Asks before flooding a channel with a paste. Also says so when a message is too long for one line and will arrive as several.</td></tr>
+                  <tr><th scope="row">Big channel</th><td>20 members</td><td>The size Short messages in big channels goes by.</td></tr>
+                  <tr><th scope="row">Large paste</th><td>4 lines</td><td>The size the paste check goes by.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
             <h3>Secrets Guard</h3>
             <p>
-              On by default. Holds messages that look like passwords, API keys,
-              private keys, or connection strings before they reach a channel.
-            </p>
-            <p>
-              Nested inside it is <strong>High-entropy tokens</strong>, also on,
-              which holds long random looking text matching no known key format. It
-              is the only check that can catch a credential with no recognizable
-              prefix, such as an AWS secret key. It guesses, so it is the rule most
-              likely to be wrong. It applies in every channel and every query.
+              High-entropy tokens is the only check that can catch a credential with
+              no recognizable prefix, such as an AWS secret key. It guesses and is
+              the rule most likely to be wrong.
             </p>
 
             <div class="docs-note">
@@ -2173,25 +2199,10 @@ server/Libera/server.log</code></pre>
               hundred.
             </div>
 
-            <h3>Misdirected messages</h3>
-            <p>
-              On by default. Holds a message addressed to somebody who is not in this
-              channel, or one that starts with a command word missing its slash, like
-              <code>msg bob ...</code>.
-            </p>
-            <p>
-              Nested inside it is <strong>Short messages in big channels</strong>,
-              which is <em>off</em> by default and openly speculative. It holds short
-              messages containing "you" in a big channel, guessing they were meant
-              for one person. Expect it to be wrong sometimes.
-            </p>
-
             <h3>Large pastes and truncation</h3>
             <p>
-              On by default. Asks before flooding a channel with a paste, and says so
-              when a message is too long for one line and will arrive as several.
-              On a <a href="#bouncers">Direct network</a> it also says about
-              how long a held paste will take to send.
+              On a <a href="#bouncers">Direct network</a> the hold also says about
+              how long a paste will take to send.
             </p>
             <p>
               Both checks switch themselves off on networks supporting IRCv3
@@ -2200,17 +2211,6 @@ server/Libera/server.log</code></pre>
               network sends as one, because past that point it does arrive in pieces
               again.
             </p>
-
-            <h3>Thresholds</h3>
-            <div class="table-scroll">
-              <table>
-                <thead><tr><th>Threshold</th><th>Default</th><th>Used by</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Big channel</th><td>20 members</td><td>Short messages in big channels only</td></tr>
-                  <tr><th scope="row">Large paste</th><td>4 lines</td><td>The paste check</td></tr>
-                </tbody>
-              </table>
-            </div>
           </article>
 
           <article class="docs-pane" id="send-guard-exceptions" data-pane>
@@ -2268,13 +2268,13 @@ server/Libera/server.log</code></pre>
 
             <h3>The switches</h3>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Switch</th><th>Covers</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">CTCP</th><td>CTCP requests and replies. Off by default.</td></tr>
-                  <tr><th scope="row">Invite</th><td>Channel invites. Off by default.</td></tr>
-                  <tr><th scope="row">Notice</th><td>Notices sent to you, and notices you send. On by default.</td></tr>
-                  <tr><th scope="row">Whois</th><td><code>/whois</code> results. On by default. Desktop only.</td></tr>
+                  <tr><th scope="row">CTCP</th><td><code>off</code></td><td>CTCP requests and replies.</td></tr>
+                  <tr><th scope="row">Invite</th><td><code>off</code></td><td>Channel invites.</td></tr>
+                  <tr><th scope="row">Notice</th><td><code>on</code></td><td>Notices sent to you, and notices you send.</td></tr>
+                  <tr><th scope="row">Whois</th><td><code>on</code></td><td><code>/whois</code> results. Desktop only.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2656,6 +2656,47 @@ server/Libera/server.log</code></pre>
             </p>
           </article>
 
+          <article class="docs-pane" id="ctcp-responses" data-pane>
+            <p class="pane-kicker">Network</p>
+            <h2>CTCP Responses</h2>
+            <p class="pane-lead">
+              Which questions your client answers when another user asks. A CTCP
+              request goes straight to your client. Each answer tells them a little about
+              you.
+              <code>Settings &gt; Network &gt; CTCP Responses</code>.
+            </p>
+
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Enable CTCP replies</th><td><code>on</code></td><td>The main switch. Off answers none of the requests below.</td></tr>
+                  <tr><th scope="row">Version</th><td><code>on</code></td><td>Tells the asker you use SeraphIRC, which version, and which operating system.</td></tr>
+                  <tr><th scope="row">Time</th><td><code>on</code></td><td>Tells the asker the time on your device in UTC, with no time zone.</td></tr>
+                  <tr><th scope="row">Ping</th><td><code>on</code></td><td>Sends their token back so they can time the round trip.</td></tr>
+                  <tr><th scope="row">Finger</th><td><code>on</code></td><td>A fixed reply that names the client. Nothing about you.</td></tr>
+                  <tr><th scope="row">Source</th><td><code>on</code></td><td>A fixed line about where the client comes from.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Requests you don't answer still show up so you can see who is asking.
+              <a href="#show-in-active">Show in Active</a> picks which window they
+              go to.
+            </p>
+
+            <div class="docs-note">
+              A few networks and channel bots send a Version request and treat
+              silence as suspicious. Try turning Version back on if a network turns
+              you away.
+            </div>
+
+            <p>
+              <a href="#cmd-ctcp"><code>/ctcp</code></a> sends a request yourself and
+              <a href="#cmd-ctcpreply"><code>/ctcpreply</code></a> answers one by hand.
+            </p>
+          </article>
+
           <article class="docs-pane" id="dcc-transfers" data-pane>
             <p class="pane-kicker">Network</p>
             <h2>DCC Transfers</h2>
@@ -2683,18 +2724,25 @@ server/Libera/server.log</code></pre>
               SeraphIRC.
             </div>
 
-            <h3>Where files land</h3>
-            <p>
-              Save received files to a directory of your choosing, with a Browse
-              button. Left empty it uses the platform default.
-            </p>
+            <h3>Receiving</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Save received files to</th><td>Your Downloads folder</td><td>Where received files land.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <h3 id="dcc-bouncers">Bouncer networks</h3>
-            <p>
-              <strong>Allow DCC transfer and chat on bouncer networks</strong> is
-              off by default. Turn it on to use DCC on networks that go through soju
-              or ZNC.
-            </p>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Allow DCC transfer and chat on bouncer networks</th><td><code>off</code></td><td>Lets you use DCC on networks that go through soju or ZNC.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <div class="docs-note">
               <strong>DCC shows your true IP address to the other person.</strong> A
               bouncer hides your address from the network. A DCC transfer or chat
@@ -2704,35 +2752,37 @@ server/Libera/server.log</code></pre>
 
             <h3>Connections</h3>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Prefer passive (reverse) DCC</th><td>Asks the other side to make the connection. This is the one to try when you are behind NAT and they are not.</td></tr>
-                  <tr><th scope="row">Let SeraphIRC open ports on your router (UPnP)</th><td>Requests a port mapping automatically rather than making you forward one.</td></tr>
-                  <tr><th scope="row">Port range start and end</th><td>The ports SeraphIRC listens on when it has to accept the connection. Forward or firewall-allow this range.</td></tr>
+                  <tr><th scope="row">Prefer passive (reverse) DCC</th><td><code>off</code></td><td>Asks the other side to make the connection. This is the one to try when you are behind NAT and they are not.</td></tr>
+                  <tr><th scope="row">Open ports on your router (UPnP)</th><td><code>off</code></td><td>Requests a port mapping automatically rather than making you forward one.</td></tr>
+                  <tr><th scope="row">Port range</th><td>1024 to 5000</td><td>The ports SeraphIRC listens on when it has to accept the connection. Forward this range or allow it through your firewall.</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <h3>Automatic acceptance</h3>
+            <h3>Auto-accept</h3>
             <p>
-              Off by default, and worth understanding before switching it on. When
-              enabled, four lists decide what gets taken without asking.
+              Worth understanding before switching it on. The four lists decide what
+              gets taken without asking.
             </p>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>List</th><th>Example</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Auto-accept from nicknames</th><td><code>alice, bob</code></td></tr>
-                  <tr><th scope="row">Auto-accept from masks</th><td><code>*!*@user/alice</code></td></tr>
-                  <tr><th scope="row">Auto-accept only these file types</th><td><code>zip, png</code>, or empty to allow any type</td></tr>
-                  <tr><th scope="row">Never auto-accept these file types</th><td><code>exe, scr</code></td></tr>
+                  <tr><th scope="row">Accept files automatically</th><td><code>off</code></td><td>Takes files from the nicknames and masks below without asking.</td></tr>
+                  <tr><th scope="row">From nicknames</th><td>Empty</td><td>Who to accept from, like <code>alice, bob</code>.</td></tr>
+                  <tr><th scope="row">From masks</th><td>Empty</td><td>The same by hostmask, like <code>*!*@user/alice</code>.</td></tr>
+                  <tr><th scope="row">Only these file types</th><td>Empty</td><td>Like <code>zip, png</code>. Empty allows any type.</td></tr>
+                  <tr><th scope="row">Never these file types</th><td>Empty</td><td>Always asks for these, like <code>exe, scr</code>.</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
-              Nicknames are claimable, so a mask is the safer way to name somebody
-              you trust. Keep the never list populated whatever else you do.
+              Anyone can claim a nickname. A mask is the safer way to name somebody
+              you trust. The never list starts empty. Fill it in before you turn
+              this on.
             </p>
 
             <h3>In the client</h3>
@@ -2765,16 +2815,21 @@ server/Libera/server.log</code></pre>
               <code>Settings &gt; Network &gt; Proxy</code>.
             </p>
 
-            <div class="docs-note">
-              Proxy support is in the desktop app.
-            </div>
-
             <h3>Setting a default</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Proxy</th><td><code>off</code></td><td>Sends every connection set to Default through the proxy below it.</td></tr>
+                  <tr><th scope="row">Proxy DNS requests</th><td><code>on</code></td><td>The proxy looks up server and website names so your own DNS server never sees them. Off looks them up on your computer first and your DNS server sees every server and site you reach.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
-              Turn on <strong>Proxy</strong> and fill in <strong>SOCKS5 host</strong>
-              and <strong>Port</strong>. Then press <strong>Save</strong>. The
-              username and password are optional. Connections pick it up the next
-              time they connect.
+              Turn on <strong>Proxy</strong> and fill in <strong>SOCKS5
+              host</strong> and <strong>Port</strong>. Then press
+              <strong>Save</strong>. The username and password are optional.
+              Connections pick it up the next time they connect.
             </p>
 
             <h3>One network or bouncer</h3>
@@ -2810,16 +2865,6 @@ server/Libera/server.log</code></pre>
               <a href="#seraph-transfer">Seraph Transfer</a> connect straight to the
               other person and show them your IP address. SeraphIRC asks before
               starting one on a network that uses a proxy.
-            </p>
-
-            <h3>Proxy DNS requests</h3>
-            <p>
-              On by default. The proxy looks up server and website names so your own
-              DNS server never sees them.
-            </p>
-            <p>
-              Turn it off and names are looked up on your computer first. That works
-              but your DNS server sees every server and site you reach.
             </p>
 
             <h3>Tor</h3>
@@ -2940,15 +2985,15 @@ server/Libera/server.log</code></pre>
 
             <h3>Settings</h3>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Rendezvous service</th><td>Which broker to use, with a test button for reachability.</td></tr>
-                  <tr><th scope="row">Save received files to</th><td>Where accepted files land.</td></tr>
-                  <tr><th scope="row">Largest file to accept (MB)</th><td>An offer states its size, so one over the limit is refused before anything connects. You get a line in the conversation rather than an offer. Sending is checked too, so you cannot start a transfer the other end will refuse. 0 uses the default.</td></tr>
-                  <tr><th scope="row">Transfers at once</th><td>Concurrency cap.</td></tr>
-                  <tr><th scope="row">Keepalive (seconds)</th><td>How often the connection is nudged so routers do not forget it. Too long and a home router drops it, which looks like a transfer stalling with no error. 0 uses the default.</td></tr>
-                  <tr><th scope="row">Send explicit declines</th><td>Off by default. Declining silently sends nothing at all, so an unwanted offer cannot be used to confirm you are at the keyboard. Turning it on tells people you said no, at the cost of confirming you saw it.</td></tr>
+                  <tr><th scope="row">Rendezvous service</th><td>SeraphIRC's own</td><td>The server that introduces the two computers. It can't be changed. <strong>Test</strong> checks that you can reach it.</td></tr>
+                  <tr><th scope="row">Save received files to</th><td>Your Downloads folder</td><td>Where accepted files land.</td></tr>
+                  <tr><th scope="row">Largest file to accept</th><td>4096 MB</td><td>An offer states its size, so one over the limit is refused before anything connects. You get a line in the conversation rather than an offer. Sending is checked too, so you cannot start a transfer the other end will refuse. 0 uses the default.</td></tr>
+                  <tr><th scope="row">Transfers at once</th><td>4</td><td>How many transfers can run at the same time.</td></tr>
+                  <tr><th scope="row">Send explicit declines</th><td><code>off</code></td><td>Declining silently sends nothing at all, so an unwanted offer cannot be used to confirm you are at the keyboard. Turning it on tells people you said no, at the cost of confirming you saw it.</td></tr>
+                  <tr><th scope="row">Keepalive</th><td>25 seconds</td><td>How often the connection is nudged so routers do not forget it, from 5 to 110 seconds. Too long and a home router drops it, which looks like a transfer stalling with no error. 0 uses the default.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -3009,20 +3054,21 @@ server/Libera/server.log</code></pre>
 
             <h3>File uploads</h3>
             <div class="table-scroll">
-              <table>
-                <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Enable file uploads</th><td>Turns uploads on. Turning it off grays out the three below and keeps what they were set to.</td></tr>
-                  <tr><th scope="row">Show Upload a file in the composer menu</th><td>Adds a file picker to the composer menu.</td></tr>
-                  <tr><th scope="row">Upload pasted images and files</th><td>Pasting into the composer uploads it.</td></tr>
-                  <tr><th scope="row">Upload dropped files</th><td>Dropping a file on a window uploads it.</td></tr>
+                  <tr><th scope="row">File uploads</th><td><code>on</code></td><td>Turns uploads on. Turning it off grays out the three below and keeps what they were set to.</td></tr>
+                  <tr><th scope="row">Upload a file in the composer menu</th><td><code>on</code></td><td>Adds a file picker to the composer menu.</td></tr>
+                  <tr><th scope="row">Upload pasted images and files</th><td><code>on</code></td><td>Pasting into the composer uploads it.</td></tr>
+                  <tr><th scope="row">Upload dropped files</th><td><code>on</code></td><td>Dropping a file on a window uploads it.</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>Default filehost</h3>
             <p>
-              Used by every network set to Automatic that has no filehost of its own.
+              Used by every network set to Automatic that has no filehost of its own. It
+              starts on your soju bouncer, or Off without one.
             </p>
             <div class="table-scroll">
               <table>
@@ -3044,7 +3090,7 @@ server/Libera/server.log</code></pre>
             <p>
               Open the network in the Network Manager. Its <strong>File
               uploads</strong> section, also in the setup wizard, has
-              <strong>Upload files through</strong>.
+              <strong>Upload files through</strong>. It starts on Automatic.
             </p>
             <div class="table-scroll">
               <table>
@@ -3052,7 +3098,7 @@ server/Libera/server.log</code></pre>
                 <tbody>
                   <tr><th scope="row">Automatic</th><td>This server's own filehost when it offers one, otherwise the default filehost. A new network shows the default until it first connects.</td></tr>
                   <tr><th scope="row">This server's filehost</th><td>Only the one this server offers. If the server stops offering it, the network doesn't upload. Listed once the server has offered one.</td></tr>
-                  <tr><th scope="row">Default filehost</th><td>Always the default from Settings &gt; Uploads, even when this server offers its own.</td></tr>
+                  <tr><th scope="row">Default filehost</th><td>Always the default from Settings &gt; Network &gt; Uploads, even when this server offers its own.</td></tr>
                   <tr><th scope="row">Custom URL</th><td>A different filehost for this network only, with its own sign-in.</td></tr>
                   <tr><th scope="row">Off</th><td>No uploads on this network.</td></tr>
                 </tbody>
@@ -3162,12 +3208,15 @@ server/Libera/server.log</code></pre>
               closes the picker.
             </p>
 
-            <h4>Content rating</h4>
-            <p>
-              Pick anything from G up to R. The default is PG. The rating applies to
-              every search and to trending. A strict rating is a common reason a
-              search comes back empty.
-            </p>
+            <h4>Settings</h4>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Content rating</th><td>PG</td><td>G, PG, PG-13, or R. Applies to every search and to trending. A strict rating is a common reason a search comes back empty.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <h4>Search limit</h4>
             <p>
@@ -3219,12 +3268,15 @@ server/Libera/server.log</code></pre>
               <code>/imgbb</code> go to ImgBB.
             </p>
 
-            <h4>Delete uploads</h4>
-            <p>
-              ImgBB can delete each image for you after 1 hour, 1 day, 1 week, 30
-              days or 180 days. Its link stops working then. The default is
-              <strong>Never</strong>. A change only applies to new uploads.
-            </p>
+            <h4>Settings</h4>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Delete uploads</th><td>Never</td><td>ImgBB can delete each image for you after 1 hour, 1 day, 1 week, 30 days, or 180 days. Its link stops working then. A change only applies to new uploads.</td></tr>
+                </tbody>
+              </table>
+            </div>
 
             <div class="docs-note">
               <strong>What leaves your machine.</strong> When enabled, the images you
@@ -3249,12 +3301,14 @@ server/Libera/server.log</code></pre>
               Windows and macOS only. On Linux, closing the window always quits.
             </div>
 
-            <h3>Close app to system tray</h3>
-            <p>
-              With this on, closing the window hides it and SeraphIRC keeps running in
-              the system tray, still connected. Click the tray icon to open it again,
-              or choose <strong>Exit</strong> there to quit.
-            </p>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Close to the system tray</th><td><code>off</code></td><td>Closing the window hides it and SeraphIRC keeps running in the system tray, still connected. Click the tray icon to open it again, or choose <strong>Exit</strong> there to quit.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               The first time you close the window, SeraphIRC asks which you want and
               remembers the answer. A "No" is never asked again. Change it here at
@@ -3324,19 +3378,18 @@ server/Libera/server.log</code></pre>
             </p>
 
             <h3>Collection</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Collect diagnostic logs</th><td><code>off</code></td><td>Gathers information useful for troubleshooting. Passwords and other secrets are never logged. The log keeps its most recent 10,000 entries.</td></tr>
+                  <tr><th scope="row">Collect heartbeats and crash dumps</th><td><code>off</code></td><td>Saves a status line every minute and a report if SeraphIRC crashes or freezes. The log tops out at 8 MB and only the 10 newest reports are kept. Turning it off deletes it all.</td></tr>
+                </tbody>
+              </table>
+            </div>
             <p>
-              <strong>Collect diagnostic logs</strong> gathers information useful for
-              troubleshooting. Off by default. Passwords and other secrets are never
-              logged. The log keeps its most recent 10,000 entries and rolls
-              over past that.
-            </p>
-            <p>
-              <strong>Collect heartbeats and crash dumps</strong> saves a status line
-              every minute and a report if SeraphIRC crashes or freezes. Off by
-              default, and nothing is written until you turn it on. The log tops out
-              at 8 MB and only the 10 newest reports are kept. Everything stays on
-              your computer and never includes your chats. Turning it off deletes
-              it all. Reports are in the <code>crash</code> folder inside the data
+              Heartbeats and crash reports stay on your computer and never include
+              your chats. They are in the <code>crash</code> folder inside the data
               folder.
             </p>
 
@@ -3369,7 +3422,7 @@ server/Libera/server.log</code></pre>
             </p>
 
             <div class="table-scroll">
-              <table>
+              <table class="settings-table">
                 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Pause hidden windows</th><td><code>off</code></td><td>Windows behind a maximized window stop updating until you bring them back. They catch up right away, and unread counts, mentions and notifications keep working.</td></tr>
@@ -3431,6 +3484,16 @@ server/Libera/server.log</code></pre>
               <a href="#cmd-about"><code>/about</code></a> from the composer.
             </p>
 
+            <h3>Updates</h3>
+            <div class="table-scroll">
+              <table class="settings-table">
+                <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Check for updates during startup</th><td><code>off</code></td><td>Asks www.seraphirc.chat for the latest version number each time SeraphIRC starts. Nothing about you or your install is sent. Nothing is downloaded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
             <h3>What it shows</h3>
             <ul>
               <li>The SeraphIRC version.</li>
@@ -3440,7 +3503,7 @@ server/Libera/server.log</code></pre>
             </ul>
 
             <p>
-              <strong>Copy to Clipboard</strong> takes the lot in one go, which is
+              <strong>Copy to clipboard</strong> takes the lot in one go, which is
               the thing to paste when reporting a problem.
             </p>
           </article>
