@@ -1,11 +1,21 @@
 {
   "themes": [
     {
+      "file": "dracula-circuits.seraphirc-theme.json",
+      "name": "Dracula Circuits",
+      "base": "dracula",
+      "baseLabel": "Dracula",
+      "overrides": 7,
+      "author": "knowmadic",
+      "network": "Libera",
+      "addedAt": "2026-12-31"
+    },
+    {
       "file": "brave.seraphirc-theme.json",
       "name": "Brave",
       "base": "tokyo-night",
       "baseLabel": "Tokyo Night",
-      "overrides": 161,
+      "overrides": 151,
       "author": "knowmadic",
       "network": "Libera",
       "addedAt": "2026-11-23"
@@ -35,7 +45,7 @@
       "name": "Aura Circuit",
       "base": "aura",
       "baseLabel": "Aura",
-      "overrides": 9,
+      "overrides": 8,
       "author": "knowmadic",
       "network": "Libera",
       "addedAt": "2026-11-06"
@@ -435,7 +445,7 @@
       "name": "Classic IRC",
       "base": "newsprint",
       "baseLabel": "Newsprint",
-      "overrides": 117,
+      "overrides": 112,
       "author": "knowmadic",
       "network": "Libera",
       "addedAt": "2026-10-20"

@@ -41,6 +41,58 @@
       })();
     </script>
     <link rel="stylesheet" href="/styles.css?v=20261225-nosky-1">
+    <style>
+      /* A callout inside a bullet. It runs to several lines, so no pill ends. */
+      .release li .release-callout { margin: 8px 0 12px; padding-right: 14px; border-radius: 12px; }
+      /* Blue for a note that is not a warning. Its own blue, since the accent is not blue in every theme. */
+      .release-callout.is-info { --amber: light-dark(#1d5fa8, #79b0ea); --caution-ink: var(--amber); }
+      /* New Year fireworks on the first release of 2027. They play once when the
+         entry opens, then stay as still bursts. */
+      .new-year {
+        display: inline-flex;
+        align-items: center;
+        align-self: center;
+        gap: 8px;
+        margin-block: -4px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .new-year > span { margin-top: -2px; }
+      .new-year svg { flex: none; width: 62px; height: 28px; overflow: visible; }
+      .new-year path {
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        /* The outer half of each ray: gap, dash, gap. */
+        stroke-dasharray: 0 0.45 0.55 1;
+      }
+      .ny-1 { stroke: var(--gold); }
+      .ny-2 { stroke: var(--accent); }
+      .ny-3 { stroke: var(--red); }
+      @media (prefers-reduced-motion: no-preference) {
+        .release[open] .new-year path { animation: new-year-burst 4.6s ease-out both; }
+        .release[open] .ny-2 path { animation-delay: 0.35s; }
+        .release[open] .ny-3 path { animation-delay: 0.7s; }
+      }
+      @keyframes new-year-burst {
+        0%, 34%, 68% { opacity: 0; stroke-dasharray: 0 0 0.01 1; }
+        2%, 36%, 70% { opacity: 1; }
+        12%, 46%, 80% { stroke-dasharray: 0 0.1 0.7 1; }
+        22%, 56%, 90% { opacity: 1; stroke-dasharray: 0 0.45 0.55 1; }
+        32%, 66% { opacity: 0; stroke-dasharray: 0 0.95 0.05 1; }
+        100% { opacity: 1; stroke-dasharray: 0 0.45 0.55 1; }
+      }
+      /* Narrow screens: the words go on their own line under the version. */
+      @media (max-width: 690px) {
+        .release > summary:has(.new-year) { flex-wrap: wrap; row-gap: 2px; }
+        .new-year { display: contents; white-space: normal; }
+        .new-year svg { align-self: center; margin-block: -4px; }
+        .new-year > span { flex-basis: 100%; margin-top: 0; padding-left: calc(1rem + 14px); }
+        .ny-note { display: inline-block; }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">
@@ -96,6 +148,34 @@
           <p>Release notes for every version.</p>
         </div>
         <div class="releases" data-releases>
+          <details class="release" id="v2027.1.1">
+            <summary><span class="release-version">2027.1.1</span> <time datetime="2026-12-31">Dec 31, 2026</time> <span class="new-year"><svg viewBox="0 0 62 28" aria-hidden="true"><g class="ny-1"><path pathLength="1" d="M12 16l7.9 3.3"/><path pathLength="1" d="M12 16l3.3 7.9"/><path pathLength="1" d="M12 16l-3.3 7.9"/><path pathLength="1" d="M12 16l-7.9 3.3"/><path pathLength="1" d="M12 16l-7.9 -3.3"/><path pathLength="1" d="M12 16l-3.3 -7.9"/><path pathLength="1" d="M12 16l3.3 -7.9"/><path pathLength="1" d="M12 16l7.9 -3.3"/></g><g class="ny-2"><path pathLength="1" d="M31 11l9.5 3.1"/><path pathLength="1" d="M31 11l5.9 8.1"/><path pathLength="1" d="M31 11l0.0 10.0"/><path pathLength="1" d="M31 11l-5.9 8.1"/><path pathLength="1" d="M31 11l-9.5 3.1"/><path pathLength="1" d="M31 11l-9.5 -3.1"/><path pathLength="1" d="M31 11l-5.9 -8.1"/><path pathLength="1" d="M31 11l0.0 -10.0"/><path pathLength="1" d="M31 11l5.9 -8.1"/><path pathLength="1" d="M31 11l9.5 -3.1"/></g><g class="ny-3"><path pathLength="1" d="M51 17l7.5 0.0"/><path pathLength="1" d="M51 17l5.3 5.3"/><path pathLength="1" d="M51 17l0.0 7.5"/><path pathLength="1" d="M51 17l-5.3 5.3"/><path pathLength="1" d="M51 17l-7.5 0.0"/><path pathLength="1" d="M51 17l-5.3 -5.3"/><path pathLength="1" d="M51 17l0.0 -7.5"/><path pathLength="1" d="M51 17l5.3 -5.3"/></g></svg><span>Happy New Year! <span class="ny-note">(yes, I know I released it early 😉)</span></span></span></summary>
+            <ul>
+              <li><b>Thanks (mobile &amp; desktop):</b> First and most importantly, a genuine thank you to everyone who has used the desktop and mobile clients and provided feedback over the last months. A lot of hours have gone into this project but it wouldn't be near what it is without you. As a show of thanks, I wanted to get the Jan 1 version into your hands a day or so early. This is a large release with new features, bugfixes, and a fresher UI I hope you enjoy.</li>
+              <li><b>UI polish (mobile &amp; desktop):</b> your channels, topic, message box and member list each have their own rounded panel now. The hard lines between them are gone.
+                <p class="release-callout is-info" role="note"><svg class="release-callout-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg><span><strong>Note:</strong> Some of the older gradient bugs were worked out in this version, so if you find your themes have shifted a bit, you may need to do a little customization.</span></p>
+              </li>
+              <li><b>Toolbar (desktop):</b> the title bar and toolbar are one bar now. The connection pill is a small icon on the right that changes color with your connection.</li>
+              <li><b>Chat log backup (desktop):</b> save your messages to a file and restore them later. A restore sets your current messages aside instead of deleting them. It's in Settings &gt; Chatting &gt; Chat Logging.</li>
+              <li><b>Local log retention (desktop):</b> choose how long messages stay on your computer. The default is Forever. The same page shows how much space your logs take.</li>
+              <li><b>Exporting logs (mobile &amp; desktop):</b> the Collect buttons are called Export now.</li>
+              <li><b>Typing (desktop):</b> who's typing shows right above the message box. The empty row under the box is gone.</li>
+              <li><b>Server window menu (desktop):</b> right click a network to mute its server window or change its settings.</li>
+              <li><b>Quit message (desktop):</b> set your own in Settings &gt; Application &gt; Quit Message.</li>
+              <li><b>Joins and quits (desktop):</b> the chat no longer jumps when a "users joined" line at the bottom updates.</li>
+              <li><b>Join and quit summaries (mobile &amp; desktop):</b> someone who drops and rejoins five times counts as one user.</li>
+              <li><b>Your own joins and quits (mobile &amp; desktop):</b> reconnecting or restarting without a bouncer no longer fills your channels with your own quit and join lines.</li>
+              <li><b>Reconnect (desktop):</b> pressing it on a soju network while the bouncer was down could stop SeraphIRC from trying again. That's fixed and it tells you what went wrong.</li>
+              <li><b>Latency graph (desktop):</b> the details no longer run off the screen when you point at the graph in the member list. You can turn them off in Settings &gt; Interface &gt; Layout.</li>
+              <li><b>Narrow windows (desktop):</b> File, Edit and the other menus stay visible in smaller windows.</li>
+              <li><b>Compact treebar (desktop):</b> the Favorites heading follows your theme's colors.</li>
+              <li><b>Pictures (mobile):</b> scrolling back to a picture no longer downloads it again.</li>
+              <li><b>Rosé Pine Dawn (mobile):</b> the text is darker and easier to read.</li>
+              <li><b>Message highlight rail (mobile):</b> off by default on new installs.</li>
+              <li><b>macOS:</b> the window buttons line up with the menu. The message box no longer starts out too tall.</li>
+              <li><b>Linux:</b> fixed the window turning black for some people. If it does crash it comes back on its own and you stay connected.</li>
+            </ul>
+          </details>
           <details class="release" id="v6.0.48">
             <summary><span class="release-version">6.0.48</span> <time datetime="2026-12-26">Dec 26, 2026</time></summary>
             <ul>

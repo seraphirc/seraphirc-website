@@ -1,8 +1,8 @@
 {
   "format": "seraphirc-theme",
   "formatVersion": 1,
-  "appVersion": "6.0.45",
-  "exportedAt": "2026-12-25T16:14:04Z",
+  "appVersion": "6.0.48",
+  "exportedAt": "2026-12-30T19:30:39Z",
   "name": "Brave",
   "base": "tokyo-night",
   "overrides": {
@@ -25,6 +25,7 @@
     "--border-strong": "#3b3d4a",
     "--channel-metadata-label": "#a7a9b7",
     "--channel-pane-bg": "#15161c",
+    "--channel-topic-icon-text": "rgba(125, 207, 255, 0.84)",
     "--channel-topic-label": "#ff9b7d",
     "--channel-topic-text": "#e3e4eb",
     "--checkbox-accent": "#7c81ff",
@@ -102,6 +103,7 @@
     "--rail-accent": "#fb542b",
     "--rail-glow": "rgba(251, 84, 43, 0.55)",
     "--roster-bg": "linear-gradient(180deg, #19191f 0%, #15161b 100%)",
+    "--roster-section-accent": "#7dcfff",
     "--roster-section-text": "#8d8fa0",
     "--roster-selected-bg": "rgba(124, 129, 255, 0.16)",
     "--selected-bg": "linear-gradient(90deg, rgba(124, 129, 255, 0.2) 0%, rgba(124, 129, 255, 0.07) 62%, transparent 100%)",

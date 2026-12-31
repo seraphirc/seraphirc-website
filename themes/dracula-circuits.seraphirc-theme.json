@@ -1,0 +1,17 @@
+{
+  "format": "seraphirc-theme",
+  "formatVersion": 1,
+  "appVersion": "2027.1.1-test33",
+  "exportedAt": "2026-12-30T23:37:54Z",
+  "name": "Dracula Circuits",
+  "base": "dracula",
+  "overrides": {
+    "--circuit": "on",
+    "--circuit-nicklist": "on",
+    "--circuit-strength": "15",
+    "--panel-bg": "#21222c",
+    "--roster-bg": "#21222c",
+    "--sidebar-bg": "#21222c",
+    "--stars": "off"
+  }
+}
