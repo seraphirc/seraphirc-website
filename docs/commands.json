@@ -1425,7 +1425,7 @@
     "Summary": "Send files and chat directly with another user",
     "Details": [
       "DCC transfers files straight between the two computers, with no server in between.",
-      "Because of that it needs a DIRECT connection: it is unavailable on networks that go through a bouncer (soju or ZNC), where the address the transfer would use belongs to the bouncer rather than to either person.",
+      "It is off on networks that go through a bouncer (soju or ZNC) until it is allowed in Settings \u003e Network \u003e DCC Transfers. A bouncer hides your IP address from the network, and DCC shows it to the other person.",
       "Incoming offers also appear as cards in the buffer and in the transfers panel, so these commands are a keyboard shortcut rather than the only route.",
       "/dcc get with no nick accepts the only waiting offer, and resumes automatically when part of the file is already downloaded.",
       "/dcc chat opens a direct conversation in an =nick buffer, for clients that support DCC chat. It shows each of you the other's IP address and is not encrypted."
