@@ -142,7 +142,7 @@
         --star-white: color-mix(in srgb, var(--star-white-src, transparent) var(--atmosphere-strength), transparent);
         --nebula: color-mix(in srgb, var(--nebula-src, transparent) var(--atmosphere-strength), transparent);
         display: grid; grid-template-rows: auto 1fr;
-        height: 400px; font-size: 11px; line-height: 1.45;
+        height: 400px; font-size: 10px; line-height: 1.4;
         font-family: var(--mono);
         border: 1px solid var(--line-2, var(--line)); border-radius: 8px; overflow: hidden;
         background: var(--app-bg, var(--fb-bg));
@@ -152,21 +152,61 @@
         --fb-bg: #f5f4f0; --fb-panel: #ffffff; --fb-text: #23262e;
         --fb-muted: #6a6f80; --fb-accent: #2563eb; --fb-line: rgba(0,0,0,0.12);
       }
-      .pv-header {
-        padding: 5px 10px; font-weight: 700;
-        background: var(--header-bg, var(--fb-panel));
-        color: var(--heading-text, var(--fb-text));
-        border-bottom: 1px solid var(--border, var(--fb-line));
+      /* The app's own derived colors: the ones its stylesheet works out from
+         the theme's tokens, so they are in no theme file and not in the
+         manifest. The panel tints (--pv-tree, --pv-topic, --pv-roster) are
+         chosen in paint(). */
+      @property --pv-messages { syntax: "<color>"; inherits: true; initial-value: transparent; }
+      .pv-app {
+        --pv-line: var(--border, var(--fb-line));
+        --pv-card: var(--surface-roster, var(--fb-panel));
+        --pv-card-line: color-mix(in srgb, var(--treebar-card-active-border, var(--selected-border, var(--fb-accent))) 20%, transparent);
+        --pv-soft: color-mix(in srgb, var(--sidebar-text, var(--fb-muted)) 60%, var(--muted-text, var(--fb-muted)));
+        --pv-away: color-mix(in srgb, color-mix(in srgb, var(--muted-text, var(--fb-muted)) 50%, var(--faint-text, var(--fb-muted))) 62%, var(--surface-sidebar, var(--fb-panel)));
+        --pv-accent: var(--rail-accent, var(--fb-accent));
+        --pv-selected: var(--selected-bg, var(--fb-panel)) left center / 12000% 100% no-repeat;
+        --pv-messages: var(--message-bg);
+        --panel-wash: 8%;
       }
-      .pv-body { display: grid; grid-template-columns: 138px 1fr; min-height: 0; }
+      .pv-app.pv-light { --pv-messages: var(--channel-pane-bg); }
+      .pv-app svg { display: block; flex: none; }
+
+      /* Title bar and toolbar, one surface. */
+      .pv-head {
+        padding: 0 9px;
+        background: var(--header-bg, var(--fb-panel));
+        border-bottom: 1px solid var(--pv-line);
+      }
+      .pv-title, .pv-tools { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+      .pv-title { height: 24px; font-size: 9px; color: var(--muted-text, var(--fb-muted)); }
+      .pv-menus { display: flex; gap: 11px; color: var(--pv-soft); }
+      .pv-winbtns { display: flex; gap: 11px; justify-content: flex-end; }
+      .pv-tools { height: 22px; padding-bottom: 3px; }
+      .pv-icons { height: 10px; background: url("/assets/theme-preview/toolbar-dark-mid.svg") left center / 100% 100% no-repeat; }
+      .pv-icons.left { width: 82px; background-image: url("/assets/theme-preview/toolbar-dark-left.svg"); }
+      .pv-icons.mid { width: 317px; }
+      .pv-light .pv-icons.left { background-image: url("/assets/theme-preview/toolbar-light-left.svg"); }
+      .pv-light .pv-icons.mid { background-image: url("/assets/theme-preview/toolbar-light-mid.svg"); }
+      .pv-mid { display: flex; align-items: center; gap: 10px; }
+      .pv-health { justify-self: end; color: var(--present-dot, #3fa06a); }
+
+      /* One ground under everything, and the pieces standing on it. */
+      .pv-body {
+        display: grid; grid-template-columns: 154px minmax(0, 1fr) 126px; min-height: 0;
+        background:
+          linear-gradient(var(--pv-messages), var(--pv-messages)),
+          linear-gradient(var(--window-surface, var(--fb-panel)), var(--window-surface, var(--fb-panel))),
+          var(--app-bg, var(--fb-bg));
+      }
       .pv-side {
-        display: flex; flex-direction: column; gap: 6px; padding: 6px 5px;
-        font-size: 10px; line-height: 1.5;
-        /* The client's channel tree layers: starfield, nebula bloom, and the
-           circuit slot (--circuit-layer, set by applyDecor), over the theme's
-           own --sidebar-bg. The circuit tile is sized against the text rather
-           than the panel, so its traces sit as far apart, line for line, as
-           they do in the client's full-width channel tree. */
+        display: flex; flex-direction: column; gap: 6px; padding: 6px; min-height: 0;
+        font-size: 10px; line-height: 1.4;
+        color: var(--pv-soft);
+        /* The client's channel tree layers: starfield, and the circuit slot
+           (--circuit-layer, set by applyDecor), over the theme's own
+           --sidebar-bg when it sets one. The circuit tile is sized against the
+           text rather than the panel, so its traces sit as far apart, line for
+           line, as they do in the client's full-width channel tree. */
         background:
           radial-gradient(2.4px 2.4px at 18% 24%, var(--star-warm, transparent), transparent 65%),
           radial-gradient(1.6px 1.6px at 74% 62%, var(--star-cool, transparent), transparent 65%),
@@ -174,82 +214,73 @@
           radial-gradient(1.6px 1.6px at 86% 32%, var(--star-warm, transparent), transparent 65%),
           radial-gradient(1.2px 1.2px at 32% 52%, color-mix(in srgb, var(--star-warm, transparent) 55%, transparent), transparent 65%),
           radial-gradient(1.2px 1.2px at 60% 8%, color-mix(in srgb, var(--star-cool, transparent) 62%, transparent), transparent 65%),
-          radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--nebula, transparent) 7%, transparent), transparent 42%),
-          radial-gradient(60% 26% at 50% 100%, color-mix(in srgb, var(--nebula, transparent) 7%, transparent), transparent 70%),
-          radial-gradient(90% 40% at 50% 100%, color-mix(in srgb, var(--nebula, transparent) 4%, transparent), transparent 72%),
-          radial-gradient(110% 16% at 50% 100%, color-mix(in srgb, var(--nebula, transparent) 6%, transparent), transparent 70%),
           radial-gradient(2px 2px at 9% 88%, color-mix(in srgb, var(--star-warm, transparent) 70%, transparent), transparent 65%),
+          linear-gradient(0deg, color-mix(in srgb, var(--nebula, transparent) 4%, transparent), transparent 70%),
           var(--circuit-layer, none) center bottom / 100% auto repeat-y,
-          var(--sidebar-bg, var(--fb-panel));
-        background-size: 170px 170px, 150px 150px, 190px 190px, 130px 130px, 110px 110px, 90px 90px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 21.5em auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-        color: var(--sidebar-text, var(--fb-muted));
-        border-right: 1px solid var(--border, var(--fb-line));
+          var(--pv-tree, transparent);
+        background-size: 170px 170px, 150px 150px, 190px 190px, 130px 130px, 110px 110px, 90px 90px, 100% 100%, 100% 100%, 21.5em auto, 100% 100%;
       }
-      /* A network card, as the client's [data-treebar-network-group]: an
-         outlined, see-through card, the active one marked by its outline. */
+      .pv-switch {
+        display: grid; grid-template-columns: 1fr 1fr; padding: 1px; border-radius: 7px;
+        background: var(--pv-card); box-shadow: inset 0 0 0 1px var(--pv-line);
+      }
+      .pv-switch span { display: grid; place-items: center; height: 14px; border-radius: 6px; opacity: 0.55; }
+      .pv-switch .on { opacity: 1; color: var(--pv-accent); background: var(--pv-selected); box-shadow: inset 0 0 0 1px var(--selected-border, transparent); }
+      /* A card per network. */
       .pv-card {
-        padding: 4px 4px 5px; border-radius: 9px;
-        border: 1px solid var(--treebar-card-border, var(--border, var(--fb-line)));
-        background: color-mix(in srgb, var(--subpanel-bg, var(--fb-panel)) 70%, transparent);
-      }
-      .pv-card.active {
-        border-color: color-mix(in srgb, var(--treebar-card-active-border, var(--selected-border, var(--fb-accent))) 80%, transparent);
+        padding: 3px 2px 4px; border-radius: 9px;
+        background: var(--pv-card); box-shadow: inset 0 0 0 1px var(--pv-card-line);
       }
       .pv-net {
-        display: flex; align-items: center; gap: 4px; padding: 0 3px; font-weight: 700;
-        color: var(--network-name-text, color-mix(in srgb, var(--network-header-text, var(--fb-muted)) 44%, var(--heading-text, var(--fb-text))));
+        display: flex; align-items: center; gap: 4px; padding: 0 5px 1px; font-weight: 600;
+        color: var(--network-name-text, var(--heading-text, var(--fb-text)));
       }
-      .pv-card.active .pv-net { color: var(--network-name-text, var(--heading-text, var(--fb-text))); }
+      .pv-net svg { color: var(--pv-accent); }
+      .pv-net .num { margin-left: auto; font-weight: 400; font-size: 8.5px; color: var(--muted-text, var(--fb-muted)); }
       .pv-status {
-        flex: none; width: 6px; height: 6px; border-radius: 50%;
+        flex: none; width: 5px; height: 5px; border-radius: 50%;
         background: var(--present-dot, #3fa06a);
-        box-shadow: 0 0 4px var(--present-dot-glow, transparent);
-      }
-      .pv-tag {
-        font-size: 6px; letter-spacing: 0.06em; padding: 0 3px; border-radius: 3px;
-        border: 1px solid var(--border-strong, var(--fb-line));
-        color: var(--muted-text, var(--fb-muted));
-      }
-      .pv-net .num { margin-left: auto; font-weight: 400; font-size: 8px; color: var(--muted-text, var(--fb-muted)); }
-      .pv-server {
-        padding: 0 3px 0 13px; font-size: 8px; white-space: nowrap; overflow: hidden;
-        color: var(--muted-text, var(--fb-muted));
+        box-shadow: 0 0 2px var(--present-dot-glow, transparent);
       }
       .pv-cap {
-        display: flex; align-items: center; gap: 3px; margin: 3px 3px 1px;
-        font-size: 7px; font-weight: 700; letter-spacing: 0.045em;
-        color: var(--treebar-section-text, color-mix(in srgb, var(--muted-text, var(--fb-muted)) 64%, var(--faint-text, var(--fb-muted))));
+        display: flex; align-items: center; gap: 4px; padding: 2px 5px 1px;
+        font-size: 7.5px; font-weight: 700; letter-spacing: 0.045em;
+        color: var(--treebar-section-text, var(--muted-text, var(--fb-muted)));
       }
-      .pv-cap b { color: var(--rail-accent, var(--fb-accent)); }
-      .pv-cap::after { content: ""; flex: 1; height: 1px; background: var(--treebar-hierarchy-line, var(--fb-line)); }
-      /* One guide line per section, down the left of its rows. */
-      .pv-tree { margin-left: 6px; padding-left: 5px; border-left: 1px solid var(--treebar-hierarchy-line, var(--fb-line)); }
-      .pv-chan { display: flex; align-items: center; padding: 0 4px; border-radius: 5px; white-space: nowrap; }
-      .pv-hash { color: var(--rail-accent, var(--fb-accent)); opacity: var(--constellation-accent-strength, 0.75); font-weight: 600; }
-      /* The selected window: an outlined, softly glowing capsule with a lit
-         dot leading the name. */
+      .pv-cap b { color: var(--pv-accent); }
+      .pv-cap::after { content: "+"; order: 3; color: var(--pv-accent); font-size: 9px; line-height: 1; }
+      .pv-cap i { flex: 1; height: 1px; background: var(--pv-line); }
+      .pv-chan {
+        display: flex; align-items: center; height: 15px; padding: 0 5px 0 22px;
+        border-radius: 5px; white-space: nowrap;
+      }
+      .pv-hash { color: var(--pv-accent); }
       .pv-chan.sel {
-        margin-left: -8px; padding-left: 5px;
-        background: var(--selected-bg, var(--fb-accent));
-        color: var(--selected-text, #ffffff); font-weight: 700;
-        box-shadow: inset 0 0 0 1px var(--selected-border, transparent), 0 0 10px -2px var(--selected-glow, transparent);
+        background: var(--pv-selected); color: var(--selected-text, #ffffff);
+        box-shadow: inset 0 0 0 1px var(--selected-border, transparent);
       }
-      .pv-lead {
-        flex: none; width: 4px; height: 4px; margin-right: 4px; border-radius: 50%;
-        background: var(--rail-accent, var(--fb-accent));
-        box-shadow: 0 0 4px var(--rail-glow, transparent);
-      }
-      .pv-close { margin-left: auto; font-weight: 400; opacity: 0.5; }
-      .pv-chan.unread { color: var(--unread-label-text, var(--fb-text)); font-weight: 700; }
+      .pv-chan.unread { color: var(--unread-label-text, var(--heading-text, var(--fb-text))); font-weight: 700; }
       .pv-badge {
-        margin-left: auto; font-size: 7px; font-weight: 700; padding: 0 4px; border-radius: 4px;
-        background: var(--treebar-unread-bg, var(--badge-unread-bg, var(--fb-accent)));
-        color: var(--treebar-unread-text, var(--badge-unread-text, #ffffff));
+        margin-left: auto; padding: 0 5px; border-radius: 6px;
+        font-size: 7.5px; font-weight: 600; line-height: 11px;
+        background: linear-gradient(180deg, var(--badge-unread-bg, var(--fb-accent)), color-mix(in srgb, var(--badge-unread-bg, var(--fb-accent)) 78%, #000));
+        color: var(--badge-unread-text, #ffffff);
       }
+      .pv-latency {
+        display: flex; align-items: center; gap: 4px; margin-top: auto; padding: 4px 6px; border-radius: 9px;
+        font-size: 7.5px; line-height: 1.35; color: var(--muted-text, var(--fb-muted));
+        background: color-mix(in srgb, var(--surface-raised, var(--fb-panel)) 70%, var(--surface-sidebar, var(--fb-panel)));
+        box-shadow: inset 0 0 0 1px var(--pv-line);
+      }
+      .pv-latency b { font-size: 6.5px; letter-spacing: 0.12em; display: block; }
+      .pv-latency span { white-space: nowrap; }
+      .pv-latency svg { margin-left: auto; color: var(--latency-bar, var(--pv-accent)); }
+      .pv-latency strong { font-size: 10px; color: var(--heading-text, var(--fb-text)); }
 
       /* Nicknames take the theme's palette slots, as the client's nickColor()
-         does: an edited --nick-N, else the base's --nick-default-N. The faces
-         stand in for the client's identicons. */
+         does: an edited --nick-N, else the base's --nick-default-N. The names
+         and faces are the made-up people in the site's screenshots, each in
+         the slot the client gives that name; together they show all six. */
       .pv-app .c1 { --c: var(--nick-1, var(--nick-default-1, var(--fb-accent))); }
       .pv-app .c2 { --c: var(--nick-2, var(--nick-default-2, var(--fb-accent))); }
       .pv-app .c3 { --c: var(--nick-3, var(--nick-default-3, var(--fb-accent))); }
@@ -257,142 +288,124 @@
       .pv-app .c5 { --c: var(--nick-5, var(--nick-default-5, var(--fb-accent))); }
       .pv-app .c6 { --c: var(--nick-6, var(--nick-default-6, var(--fb-accent))); }
       .pv-face {
-        flex: none; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px;
-        background:
-          radial-gradient(circle at 32% 42%, rgba(0, 0, 0, 0.55) 0 1px, transparent 1.3px),
-          radial-gradient(circle at 68% 42%, rgba(0, 0, 0, 0.55) 0 1px, transparent 1.3px),
-          var(--c);
+        flex: none; width: 1em; height: 1em; border-radius: 50%; font-size: 11px;
+        background: url("/assets/theme-preview/faces.webp") calc(var(--f) * -1em) 0 / 7em 1em no-repeat;
       }
 
-      /* The floating channel window, over the app fill. */
-      .pv-desk { padding: 8px; min-width: 0; display: flex; background: var(--main-bg, var(--app-bg, var(--fb-bg))); }
-      .pv-window {
-        flex: 1; min-width: 0; display: grid;
-        grid-template-columns: minmax(0, 1fr) 124px;
-        grid-template-rows: auto auto 1fr auto;
-        border: 1px solid var(--border-strong, var(--fb-line));
-        border-radius: 8px; overflow: hidden;
-        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
-        background: var(--panel-bg, var(--fb-panel));
-      }
-      .pv-titlebar {
-        grid-column: 1 / 3;
-        display: flex; align-items: center; gap: 5px; padding: 4px 8px;
-        background: var(--window-titlebar-active-bg, var(--fb-panel));
-        color: var(--window-titlebar-active-text, var(--fb-text));
-        font-weight: 700;
-      }
-      .pv-titlebar .dim { font-weight: 400; opacity: 0.75; }
-      .pv-winbtns { margin-left: auto; display: flex; gap: 4px; }
-      .pv-winbtns span { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.35); background: rgba(255,255,255,0.5); }
-      .pv-winbtns .x { background: #c8372d; }
+      /* The chat, straight on the ground between its two cards. */
+      .pv-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 6px 6px 6px 0; }
       .pv-topic {
-        margin: 6px 8px 0; padding: 3px 10px; border-radius: 999px;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        background: var(--topic-bg, var(--fb-panel));
-        color: var(--channel-topic-text, var(--fb-muted));
+        padding: 5px 8px 6px 9px; border-radius: 9px;
+        border: 1px solid var(--topic-bar-border, var(--pv-card-line));
+        background: var(--pv-topic, var(--topic-bg, var(--fb-panel)));
+        font-size: 9px;
+        color: color-mix(in srgb, var(--channel-topic-text, var(--fb-muted)) 35%, var(--muted-text, var(--fb-muted)));
       }
+      .pv-topic-top { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; color: var(--channel-topic-icon-text, var(--fb-muted)); }
+      .pv-topic-top b { font-size: 10px; color: var(--heading-text, var(--fb-text)); }
+      .pv-topic-top .modes { font-size: 8.5px; color: var(--channel-topic-label, var(--fb-muted)); }
+      .pv-topic-top svg:last-child { margin-left: auto; }
+      .pv-count {
+        display: flex; align-items: center; padding: 1px 5px 1px 2px; border-radius: 999px;
+        font-size: 8.5px; font-weight: 700; line-height: 1.3;
+        border: 1px solid var(--channel-metadata-icon-border, var(--fb-line));
+        background: linear-gradient(var(--channel-metadata-icon-bg, transparent), var(--channel-metadata-icon-bg, transparent)), var(--panel-bg, var(--fb-panel));
+        color: color-mix(in srgb, var(--pv-accent) 35%, var(--heading-text, var(--fb-text)));
+      }
+      .pv-count .pv-face { font-size: 10px; margin-right: -2px; }
+      .pv-count .pv-face:nth-child(3) { margin-right: 4px; }
+      .pv-topic-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .pv-app .lk { color: var(--link-text, var(--fb-accent)); text-decoration: underline; text-underline-offset: 2px; }
       .pv-chat {
-        padding: 8px 10px; overflow: hidden; min-width: 0;
-        background: var(--message-bg, var(--channel-pane-bg, var(--fb-bg)));
+        flex: 1; min-height: 0; overflow: hidden; padding: 0 2px 7px 9px;
+        display: flex; flex-direction: column; justify-content: flex-end; gap: 7px;
         color: var(--message-text, var(--fb-text));
       }
-      .pv-msg { display: flex; gap: 7px; margin-bottom: 6px; }
-      .pv-av { flex: none; width: 18px; height: 18px; border-radius: 50%; margin-top: 1px; border: 1px solid var(--border, var(--fb-line)); }
-      .pv-av.a1 { background: var(--nick-1, var(--nick-default-1, var(--fb-accent))); }
-      .pv-av.a2 { background: var(--nick-2, var(--nick-default-2, var(--fb-accent))); }
-      .pv-av.a3 { background: var(--nick-5, var(--nick-default-5, var(--fb-accent))); }
-      .pv-msg .bd { min-width: 0; }
+      .pv-msg { display: grid; grid-template-columns: 38px 21px minmax(0, 1fr); column-gap: 6px; }
+      .pv-msg .t { font-size: 8.5px; line-height: 14px; color: var(--timestamp-text, var(--fb-muted)); }
+      .pv-msg .pv-face { font-size: 21px; margin-top: 2px; }
+      .pv-msg .n { color: var(--c); font-weight: 700; }
+      .pv-msg .p { font-weight: 400; color: color-mix(in srgb, var(--muted-text, var(--fb-muted)) 60%, var(--faint-text, var(--fb-muted))); }
       .pv-msg .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .pv-chat .t { color: var(--timestamp-text, var(--fb-muted)); margin-left: 6px; font-size: 9px; }
-      .pv-chat .n1 { color: var(--nick-1, var(--nick-default-1, var(--fb-accent))); font-weight: 700; }
-      .pv-chat .n2 { color: var(--nick-2, var(--nick-default-2, var(--fb-accent))); font-weight: 700; }
-      .pv-chat .n3 { color: var(--nick-5, var(--nick-default-5, var(--fb-accent))); font-weight: 700; }
-      .pv-chat .ev { color: var(--event-text, var(--fb-muted)); margin: 4px 0 6px 25px; }
-      .pv-chat .lk { color: var(--link-text, var(--fb-accent)); text-decoration: underline; }
+      .pv-msg .me {
+        padding: 0 2px; border-radius: 3px;
+        color: var(--mention-highlight-text, var(--fb-text)); background: var(--mention-highlight-bg, transparent);
+        box-shadow: 0 0 6px var(--mention-highlight-glow, transparent);
+      }
+      .pv-msg.ev { font-size: 9.3px; color: var(--event-text, var(--fb-muted)); }
+      .pv-msg.ev .ic { display: grid; place-items: center; color: var(--event-accent-text, var(--event-text, var(--fb-muted))); }
+      .pv-msg.ev .ic, .pv-msg.ev .w { opacity: var(--event-row-opacity, 0.9); }
+      .pv-msg.ev .n { font-weight: 500; }
       .pv-composer {
-        display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+        display: flex; align-items: center; gap: 8px; padding: 3px 4px 3px 9px; border-radius: 9px;
         background: var(--composer-bg, var(--fb-panel));
-        border-top: 1px solid var(--border, var(--fb-line));
+        border: 1px solid var(--composer-focus-border, color-mix(in srgb, var(--focus-border, var(--fb-accent)) 70%, var(--divider, transparent)));
+        box-shadow: 0 0 5px var(--composer-focus-glow, color-mix(in srgb, var(--focus-border, var(--fb-accent)) 50%, transparent));
+        color: var(--field-text, var(--fb-text));
       }
-      .pv-field {
-        flex: 1; display: flex; align-items: center; gap: 8px;
-        padding: 4px 10px; border-radius: 999px; min-width: 0;
-        background: var(--field-bg, var(--fb-bg));
-        color: var(--field-text, var(--fb-muted));
-        border: 1px solid var(--field-border, var(--fb-line));
-        white-space: nowrap; overflow: hidden;
-      }
-      .pv-field .gif { margin-left: auto; font-weight: 700; font-size: 9px; }
+      .pv-composer .n { color: var(--c); font-weight: 700; }
+      .pv-composer svg { margin-left: auto; }
       .pv-send {
-        flex: none; padding: 3px 10px; border-radius: 999px; font-weight: 700;
+        flex: none; padding: 2px 9px; border-radius: 5px; font-size: 9.3px; font-weight: 600;
         background: var(--send-button-bg, var(--fb-accent));
-        color: var(--pill-connected-text, #ffffff);
+        color: var(--send-button-text, #ffffff);
       }
-      .pv-roster {
-        grid-column: 2; grid-row: 2 / 5;
-        display: flex; flex-direction: column; gap: 2px; padding: 6px 5px 7px;
-        font-size: 10px; line-height: 1.5;
-        /* The client's member list layers: a corner bloom and two stars, the
-           channel tree's starfield and circuit when the theme extends them
-           here (--roster-star-*, --roster-circuit-layer), then --roster-bg.
-           The circuit tile is text-sized, as on the channel tree, at the
-           narrower width the client's member list gives it. */
+
+      /* The member list: the names in one card, the buttons in another. */
+      .pv-roster { display: flex; flex-direction: column; gap: 6px; min-height: 0; padding: 6px 6px 6px 0; font-size: 10px; line-height: 1.4; }
+      .pv-names {
+        flex: 1; min-height: 0; overflow: hidden; padding: 5px 6px; border-radius: 9px;
+        border: 1px solid var(--treebar-card-border, var(--pv-line));
+        /* The client's member list layers: two stars, the channel tree's
+           starfield and circuit when the theme extends them here
+           (--roster-star-*, --roster-circuit-layer), then the fill. The
+           circuit tile is text-sized, as on the channel tree, at the narrower
+           width the client's member list gives it. */
         background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent 34%),
           radial-gradient(1.5px 1.5px at 90% 6%, var(--star-white, transparent), transparent 62%),
           radial-gradient(1.3px 1.3px at 95% 15%, var(--star-cool, transparent), transparent 62%),
-          radial-gradient(62% 26% at 100% 0%, color-mix(in srgb, var(--nebula, transparent) 12%, transparent), transparent 62%),
+          radial-gradient(150% 65% at 62% 0%, color-mix(in srgb, var(--nebula, transparent) 5%, transparent), transparent 100%),
           radial-gradient(2.4px 2.4px at 18% 24%, var(--roster-star-warm, transparent), transparent 65%),
           radial-gradient(1.6px 1.6px at 74% 62%, var(--roster-star-cool, transparent), transparent 65%),
           radial-gradient(2px 2px at 46% 84%, var(--roster-star-white, transparent), transparent 65%),
           radial-gradient(1.6px 1.6px at 86% 32%, var(--roster-star-warm, transparent), transparent 65%),
-          radial-gradient(1.2px 1.2px at 32% 52%, color-mix(in srgb, var(--roster-star-warm, transparent) 55%, transparent), transparent 65%),
-          radial-gradient(1.2px 1.2px at 60% 8%, color-mix(in srgb, var(--roster-star-cool, transparent) 62%, transparent), transparent 65%),
           radial-gradient(2px 2px at 9% 88%, color-mix(in srgb, var(--roster-star-warm, transparent) 70%, transparent), transparent 65%),
           var(--roster-circuit-layer, none) center bottom / 100% auto repeat-y,
-          var(--roster-bg, var(--sidebar-bg, var(--fb-panel)));
-        background-size: 100% 100%, auto, auto, 100% 100%, 170px 170px, 150px 150px, 190px 190px, 130px 130px, 110px 110px, 90px 90px, 100% 100%, 15.5em auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-        border-left: 1px solid var(--border, var(--fb-line));
-        min-height: 0; overflow: hidden;
+          var(--pv-roster, var(--pv-card));
+        background-size: auto, auto, 100% 100%, 170px 170px, 150px 150px, 190px 190px, 130px 130px, 100% 100%, 15.5em auto, 100% 100%;
       }
-      .pv-roster-head { text-align: center; font-weight: 700; color: var(--heading-text, var(--fb-text)); }
-      .pv-roster-head .acc { color: var(--rail-accent, var(--fb-accent)); }
+      .pv-roster-head { display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 9.3px; font-weight: 600; color: var(--heading-text, var(--fb-text)); }
+      .pv-roster-head .acc { color: var(--op-prefix-text, var(--user-prefix-text, var(--fb-accent))); }
       .pv-find {
-        margin: 2px 0 3px; padding: 2px 6px; border-radius: 5px; font-size: 9px;
-        background: var(--field-bg, var(--fb-bg));
+        margin: 4px 0 5px; padding: 2px 6px; border-radius: 4px; font-size: 8.5px;
+        background: var(--surface-raised, var(--fb-bg));
         color: var(--muted-text, var(--fb-muted));
-        border: 1px solid var(--field-border, var(--fb-line));
+        border: 1px solid color-mix(in srgb, var(--muted-text, var(--fb-muted)) 45%, transparent);
       }
-      /* The member list's section bands: a rounded chip of the roster surface
-         over a hairline. */
       .pv-sec {
-        display: flex; justify-content: space-between; align-items: center;
-        margin-top: 3px; padding: 0 5px; border-radius: 4px;
-        font-weight: 700; font-size: 7px; letter-spacing: 0.045em;
-        background: var(--surface-roster, var(--fb-line));
-        border-bottom: 1px solid var(--hairline, transparent);
-        color: color-mix(in srgb, var(--muted-text, var(--fb-muted)) 58%, var(--roster-section-text, var(--network-header-text, var(--fb-muted))));
+        display: flex; align-items: center; gap: 5px; height: 15px;
+        margin: 5px 0 2px; padding: 0 5px; border-radius: 4px;
+        font-weight: 700; font-size: 7.5px; letter-spacing: 0.04em;
+        background: var(--roster-section-bg, var(--fb-line));
+        color: var(--roster-section-text, var(--fb-muted));
       }
-      .pv-user { display: flex; align-items: center; padding-left: 1px; white-space: nowrap; }
-      .pv-user .nk { color: var(--c); }
-      .pv-pfx { flex: none; width: 9px; font-weight: 700; }
-      .pv-pfx.op { color: var(--user-prefix-text, var(--fb-accent)); }
-      .pv-pfx.voice { color: var(--voice-prefix-text, var(--away-indicator-text, var(--fb-accent))); }
-      .pv-user.away .nk { opacity: 0.55; }
-      .pv-zzz { margin-left: auto; font-size: 7px; font-weight: 700; color: var(--away-indicator-text, var(--fb-muted)); }
-      .pv-user .pv-dot { margin-left: auto; }
-      .pv-dot {
-        flex: none; width: 3px; height: 3px; border-radius: 50%;
-        background: var(--present-dot, #3fa06a);
-        box-shadow: 0 0 3px var(--present-dot-glow, transparent);
+      .pv-sec svg, .pv-sec b { color: var(--roster-section-accent, var(--pv-accent)); }
+      .pv-sec b { margin-left: auto; }
+      .pv-user { display: flex; align-items: center; gap: 6px; height: 14px; padding-left: 5px; white-space: nowrap; color: var(--c); }
+      .pv-user .op { color: var(--op-prefix-text, var(--user-prefix-text, var(--fb-accent))); }
+      .pv-user .voice { color: var(--voice-prefix-text, var(--fb-accent)); }
+      .pv-user.away { color: var(--pv-away); font-style: italic; }
+      .pv-user.away .pv-face { filter: grayscale(1); opacity: 0.55; }
+      .pv-btns {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 4px; border-radius: 9px;
+        background: var(--userlist-panel-bg, var(--fb-panel));
+        border: 1px solid var(--treebar-card-border, var(--pv-line));
       }
-      .pv-btns { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
       .pv-btn {
-        text-align: center; padding: 2px 0; border-radius: 5px; font-size: 9px;
-        background: var(--settings-button-bg, var(--fb-bg));
-        color: var(--settings-button-text, var(--fb-muted));
-        border: 1px solid var(--settings-button-border, var(--fb-line));
+        opacity: 0.45; text-align: center; border-radius: 4px; font-size: 7.5px; line-height: 14px;
+        color: var(--userlist-panel-text, var(--fb-text));
+        background: color-mix(in srgb, var(--userlist-panel-accent, var(--fb-text)) 9%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
       }
 
       .pv-palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
@@ -467,7 +480,7 @@
           <h1 id="marketplace-title">Theme marketplace</h1>
           <p>
             Themes made by SeraphIRC users. Download one, then import it from
-            <code>Settings &gt; Interface &gt; Appearance &gt; Import Theme</code>.
+            <code>Settings &gt; Interface &gt; Theme &gt; Import</code>.
           </p>
           <p class="page-meta" id="market-summary"></p>
         </div>
@@ -499,92 +512,95 @@
         <div class="pv-frame">
           <h3 id="pv-title">Theme preview</h3>
           <p class="pv-sub" id="pv-sub"></p>
+          <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <symbol id="pv-i-net" viewBox="0 0 16 16"><path d="M8 4.5 4 11.5M8 4.5l4 7M4 11.5h8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7"/><g fill="currentColor"><circle cx="8" cy="3.7" r="2"/><circle cx="3.7" cy="12" r="2"/><circle cx="12.3" cy="12" r="2"/></g></symbol>
+            <symbol id="pv-i-srv" viewBox="0 0 16 16"><path d="M2.5 3h11v4h-11zM2.5 9h11v4h-11z" fill="currentColor"/></symbol>
+            <symbol id="pv-i-pin" viewBox="0 0 16 16"><path d="M5.5 2.5h5M6.5 2.5v5l-2 2h7l-2-2v-5M8 9.5v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="pv-i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.3v3.7M8 4.9v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+            <symbol id="pv-i-join" viewBox="0 0 16 16"><path d="M2 8h7.5M6.5 4.8 9.7 8l-3.2 3.2M10 2.8h3.5v10.4H10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="pv-i-at" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 5.4v3.6c0 2 3 1.7 3-1A5.6 5.6 0 1 0 11.3 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+            <symbol id="pv-i-plus" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+            <symbol id="pv-i-user" viewBox="0 0 16 16"><circle cx="8" cy="5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 13.7c0-2.7 2.3-4 5.2-4s5.2 1.3 5.2 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+            <symbol id="pv-i-users" viewBox="0 0 16 16"><g fill="currentColor"><circle cx="6" cy="5.3" r="2.4"/><path d="M1.5 13c0-2.8 1.9-4.2 4.5-4.2s4.5 1.4 4.5 4.2z"/><circle cx="11.3" cy="5.7" r="1.9"/><path d="M11.7 13h3c0-2.5-1.2-3.8-3.4-3.9.3 1.1.4 2.4.4 3.9z"/></g></symbol>
+            <symbol id="pv-i-smile" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#fdd34d"/><path d="M5 9.3c1.3 2.4 4.7 2.4 6 0z" fill="#7a3b12"/><circle cx="5.9" cy="6.3" r="1" fill="#7a3b12"/><circle cx="10.1" cy="6.3" r="1" fill="#7a3b12"/></symbol>
+            <symbol id="pv-i-heart" viewBox="0 0 24 24"><path d="M12 20.8C6.9 16.9 2.8 13.3 2.8 8.9 2.8 6 5 3.8 7.7 3.8c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.7 0 4.9 2.2 4.9 5.1 0 4.4-4.1 8-9.2 11.9Z" fill="currentColor"/><path d="M4.6 11.6h4l1.7-3.3 2.9 6.2 1.6-2.9h4.6" fill="none" stroke="#000" stroke-opacity="0.55" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+            <symbol id="pv-i-mark" viewBox="9 23.5 74 74"><g fill="none" stroke-width="11" stroke-linecap="round"><path d="M18,66 L74,30" stroke="var(--mark-1)"/><path d="M22,79 L64,52" stroke="var(--mark-2)"/><path d="M28,91 L52,75" stroke="var(--mark-3)"/></g></symbol>
+            <symbol id="pv-i-win" viewBox="0 0 48 10"><path d="M1 5h8M21.5 1.5h7v7h-7zM40 1.5l7 7M47 1.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+            <symbol id="pv-i-graph" viewBox="0 0 38 10"><g fill="currentColor"><rect x="0" y="5" width="2" height="5" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.08)"/><rect x="3" y="4" width="2" height="6" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.15)"/><rect x="6" y="5" width="2" height="5" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.23)"/><rect x="9" y="2" width="2" height="8" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.31)"/><rect x="12" y="5" width="2" height="5" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.38)"/><rect x="15" y="4" width="2" height="6" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.46)"/><rect x="18" y="5" width="2" height="5" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.54)"/><rect x="21" y="1" width="2" height="9" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.62)"/><rect x="24" y="4" width="2" height="6" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.69)"/><rect x="27" y="3" width="2" height="7" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.77)"/><rect x="30" y="5" width="2" height="5" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.85)"/><rect x="33" y="2" width="2" height="8" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 0.92)"/><rect x="36" y="3" width="2" height="7" style="opacity: calc(var(--latency-bar-fade-floor, 0.5) + (1 - var(--latency-bar-fade-floor, 0.5)) * 1.0)"/></g></symbol>
+          </svg>
           <!-- The client mock, cloned into every card and into this dialog. -->
           <template id="pv-template">
           <div class="pv-app" aria-hidden="true">
-            <div class="pv-header">SeraphIRC</div>
+            <div class="pv-head">
+              <div class="pv-title">
+                <span class="pv-menus"><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></span>
+                <span>cwalden @ SeraphIRC / #seraphirc - SeraphIRC</span>
+                <span class="pv-winbtns"><svg width="44" height="9"><use href="#pv-i-win"/></svg></span>
+              </div>
+              <div class="pv-tools">
+                <span class="pv-icons left"></span>
+                <span class="pv-mid"><span class="pv-icons mid"></span><svg width="13" height="13"><use href="#pv-i-mark"/></svg></span>
+                <svg class="pv-health" width="10" height="10"><use href="#pv-i-heart"/></svg>
+              </div>
+            </div>
             <div class="pv-body">
               <div class="pv-side">
-                <div class="pv-card active">
-                  <div class="pv-net"><span class="pv-status"></span>Libera<span class="pv-tag">SOJU</span><span class="num">6</span></div>
-                  <div class="pv-server">libera.chat · 42 ms</div>
-                  <div class="pv-cap">CHANNELS <b>4</b></div>
-                  <div class="pv-tree">
-                    <div class="pv-chan sel"><span class="pv-lead"></span><span class="pv-hash">#</span>seraphirc<span class="pv-close">×</span></div>
-                    <div class="pv-chan"><span class="pv-hash">#</span>ircv3</div>
-                    <div class="pv-chan unread"><span class="pv-hash">#</span>soju<span class="pv-badge">3</span></div>
-                    <div class="pv-chan"><span class="pv-hash">#</span>linux</div>
-                  </div>
-                  <div class="pv-cap">QUERIES <b>2</b></div>
-                  <div class="pv-tree">
-                    <div class="pv-chan c1"><span class="pv-face"></span>halo</div>
-                    <div class="pv-chan c4"><span class="pv-face"></span>kaotic_</div>
-                  </div>
+                <div class="pv-switch"><span class="on"><svg width="10" height="10"><use href="#pv-i-net"/></svg></span><span><svg width="9" height="9"><use href="#pv-i-srv"/></svg></span></div>
+                <div class="pv-card">
+                  <div class="pv-net"><span class="pv-status"></span><svg width="10" height="10"><use href="#pv-i-net"/></svg>SeraphIRC<span class="num">35 ms</span></div>
+                  <div class="pv-cap">CHANNELS <b>4</b><i></i></div>
+                  <div class="pv-chan unread"><span class="pv-hash">#</span>linux<span class="pv-badge">3</span></div>
+                  <div class="pv-chan"><span class="pv-hash">#</span>mobile</div>
+                  <div class="pv-chan sel"><span class="pv-hash">#</span>seraphirc</div>
+                  <div class="pv-chan unread"><span class="pv-hash">#</span>themes<span class="pv-badge">1</span></div>
+                  <div class="pv-cap">QUERIES <b>2</b><i></i></div>
+                  <div class="pv-chan"><span class="pv-face" style="--f: 1; margin-right: 5px"></span>karsten</div>
+                  <div class="pv-chan unread"><span class="pv-face" style="--f: 5; margin-right: 5px"></span>svenja<span class="pv-badge">1</span></div>
                 </div>
                 <div class="pv-card">
-                  <div class="pv-net"><span class="pv-status"></span>OFTC<span class="num">2</span></div>
-                  <div class="pv-server">irc.oftc.net · 61 ms</div>
+                  <div class="pv-net"><span class="pv-status"></span><svg width="10" height="10"><use href="#pv-i-net"/></svg>Test Network<span class="num">66 ms</span></div>
+                  <div class="pv-cap">CHANNELS <b>3</b><i></i></div>
+                  <div class="pv-chan"><span class="pv-hash">#</span>general</div>
+                  <div class="pv-chan"><span class="pv-hash">#</span>sandbox</div>
+                  <div class="pv-chan unread"><span class="pv-hash">#</span>testing<span class="pv-badge">2</span></div>
                 </div>
+                <div class="pv-latency"><span><b>LATENCY</b>seraphirc.test</span><svg width="38" height="10"><use href="#pv-i-graph"/></svg><span><strong>35</strong> ms</span></div>
               </div>
-              <div class="pv-desk">
-                <div class="pv-window">
-                  <div class="pv-titlebar">
-                    #seraphirc <span class="dim">[6] — Libera (Soju)</span>
-                    <span class="pv-winbtns"><span></span><span></span><span class="x"></span></span>
-                  </div>
-                  <div class="pv-topic">SeraphIRC Client Development and Discussion — <span class="lk">seraphirc.chat/#changelog</span></div>
-                  <div class="pv-chat">
-                    <div class="pv-msg">
-                      <span class="pv-av a1"></span>
-                      <div class="bd">
-                        <div><span class="n1">halo</span><span class="t">21:55</span></div>
-                        <div class="txt">anyone tried the new theme editor yet</div>
-                      </div>
-                    </div>
-                    <div class="pv-msg">
-                      <span class="pv-av a2"></span>
-                      <div class="bd">
-                        <div><span class="n2">wing</span><span class="t">21:55</span></div>
-                        <div class="txt">yeah, cloned Nord and went from there</div>
-                      </div>
-                    </div>
-                    <div class="ev">* RealAct has joined #seraphirc</div>
-                    <div class="pv-msg">
-                      <span class="pv-av a3"></span>
-                      <div class="bd">
-                        <div><span class="n3">RealAct</span><span class="t">21:56</span></div>
-                        <div class="txt">screenshots or didn't happen</div>
-                      </div>
-                    </div>
-                    <div class="pv-msg">
-                      <span class="pv-av a2"></span>
-                      <div class="bd">
-                        <div><span class="n2">wing</span><span class="t">21:57</span></div>
-                        <div class="txt"><span class="lk">seraphirc.chat/marketplace</span></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="pv-composer">
-                    <span class="pv-field">Type a message… <span class="gif">GIF</span></span>
-                    <span class="pv-send">Send</span>
-                  </div>
-                  <div class="pv-roster">
-                    <div class="pv-roster-head">6 · <span class="acc">@</span> 1</div>
-                    <div class="pv-find">⌕ Find users</div>
-                    <div class="pv-sec">OPS <span>1</span></div>
-                    <div class="pv-user c3"><span class="pv-pfx op">@</span><span class="pv-face"></span><span class="nk">knowmadic</span><span class="pv-dot"></span></div>
-                    <div class="pv-sec">VOICED <span>1</span></div>
-                    <div class="pv-user c5"><span class="pv-pfx voice">+</span><span class="pv-face"></span><span class="nk">RealAct</span><span class="pv-dot"></span></div>
-                    <div class="pv-sec">USERS <span>4</span></div>
-                    <div class="pv-user c1"><span class="pv-pfx"></span><span class="pv-face"></span><span class="nk">halo</span><span class="pv-dot"></span></div>
-                    <div class="pv-user c4 away"><span class="pv-pfx"></span><span class="pv-face"></span><span class="nk">kaotic_</span><span class="pv-zzz">ZzZ</span></div>
-                    <div class="pv-user c6"><span class="pv-pfx"></span><span class="pv-face"></span><span class="nk">pfsrc</span><span class="pv-dot"></span></div>
-                    <div class="pv-user c2"><span class="pv-pfx"></span><span class="pv-face"></span><span class="nk">wing</span><span class="pv-dot"></span></div>
-                    <div class="pv-btns">
-                      <span class="pv-btn">Op</span><span class="pv-btn">DeOp</span>
-                      <span class="pv-btn">Ban</span><span class="pv-btn">Kick</span>
-                    </div>
-                  </div>
+              <div class="pv-main">
+                <div class="pv-topic">
+                  <div class="pv-topic-top"><svg width="10" height="10"><use href="#pv-i-pin"/></svg><b>#seraphirc</b><span class="pv-count"><span class="pv-face" style="--f: 1"></span><span class="pv-face" style="--f: 0"></span><span class="pv-face" style="--f: 4"></span>7</span><span class="modes">[+Cnt]</span><svg width="10" height="10"><use href="#pv-i-info"/></svg></div>
+                  <div class="pv-topic-text">SeraphIRC for desktop and mobile | <span class="lk">seraphirc.chat/docs</span></div>
+                </div>
+                <div class="pv-chat">
+                  <div class="pv-msg c6"><span class="t">[11:50]</span><span class="pv-face" style="--f: 5"></span><div><div class="n">svenja</div><div class="txt"><span class="me">cwalden</span>: did you try the new theme yet?</div></div></div>
+                  <div class="pv-msg c3"><span class="t">[11:51]</span><span class="pv-face" style="--f: 0"></span><div><div class="n"><span class="p">+</span>cwalden</div><div class="txt">yeah, just switched to it</div></div></div>
+                  <div class="pv-msg ev c4"><span></span><span class="ic"><svg width="12" height="12"><use href="#pv-i-join"/></svg></span><div><span class="n">kpark</span><span class="w"> joined</span></div></div>
+                  <div class="pv-msg c2"><span class="t">[11:58]</span><span class="pv-face" style="--f: 2"></span><div><div class="n">nkemelu</div><div class="txt">is there a way to do bold?</div></div></div>
+                  <div class="pv-msg c5"><span class="t">[11:59]</span><span class="pv-face" style="--f: 4"></span><div><div class="n"><span class="p">+</span>waltz</div><div class="txt">type it like markdown and it comes out <b>bold</b></div></div></div>
+                  <div class="pv-msg c1"><span class="t">[12:04]</span><span class="pv-face" style="--f: 1"></span><div><div class="n"><span class="p">@</span>karsten</div><div class="txt">more themes: <span class="lk">seraphirc.chat/marketplace</span></div></div></div>
+                </div>
+                <div class="pv-composer c3"><span class="n">cwalden</span><span>looks great so far</span><svg width="13" height="13"><use href="#pv-i-smile"/></svg><span class="pv-send">Send</span></div>
+              </div>
+              <div class="pv-roster">
+                <div class="pv-names">
+                  <div class="pv-roster-head"><svg width="10" height="10"><use href="#pv-i-users"/></svg>6 · <svg class="acc" width="10" height="10"><use href="#pv-i-at"/></svg>1</div>
+                  <div class="pv-find">Find users</div>
+                  <div class="pv-sec"><svg width="10" height="10"><use href="#pv-i-at"/></svg>OPS <b>1</b></div>
+                  <div class="pv-user c1"><span class="pv-face" style="--f: 1"></span><span><span class="op">@</span>karsten</span></div>
+                  <div class="pv-sec"><svg width="10" height="10"><use href="#pv-i-plus"/></svg>VOICED <b>2</b></div>
+                  <div class="pv-user c3"><span class="pv-face" style="--f: 0"></span><span><span class="voice">+</span>cwalden</span></div>
+                  <div class="pv-user c5"><span class="pv-face" style="--f: 4"></span><span><span class="voice">+</span>waltz</span></div>
+                  <div class="pv-sec"><svg width="10" height="10"><use href="#pv-i-user"/></svg>USERS <b>4</b></div>
+                  <div class="pv-user c4"><span class="pv-face" style="--f: 3"></span>kpark</div>
+                  <div class="pv-user c2"><span class="pv-face" style="--f: 2"></span>nkemelu</div>
+                  <div class="pv-user c6"><span class="pv-face" style="--f: 5"></span>svenja</div>
+                  <div class="pv-user away"><span class="pv-face" style="--f: 6"></span>tcooper</div>
+                </div>
+                <div class="pv-btns">
+                  <span class="pv-btn">Query</span><span class="pv-btn">Mention</span>
+                  <span class="pv-btn">Whois</span><span class="pv-btn">Seraph Xfer</span>
+                  <span class="pv-btn">Op</span><span class="pv-btn">DeOp</span>
+                  <span class="pv-btn">Kick</span><span class="pv-btn">Ban</span>
                 </div>
               </div>
             </div>
@@ -606,7 +622,7 @@
           with your nick.
         </p>
         <ul>
-          <li><b>Export the file:</b> <code>Settings &gt; Interface &gt; Appearance</code>, select your theme in the dropdown, then <code>Edit theme &gt; Export</code>.</li>
+          <li><b>Export the file:</b> <code>Settings &gt; Interface &gt; Theme</code>, select your theme in the dropdown, then <code>Edit &gt; Export</code>.</li>
           <li><b>Include your nickname</b> so the theme can be credited to you.</li>
           <li><b>Optionally, your preferred network</b>, so others can find you if they want to ask about the theme.</li>
           <li><b>Your email address</b> is only used for questions about the submission. It is never used for marketing and never sold or shared.</li>
@@ -749,7 +765,7 @@
         /* Published themes already passed the client's validators, but
            re-screen the shape anyway before anything lands in a style
            attribute. */
-        function paint(mock, theme, overrides) {
+        function paint(mock, theme, overrides, own) {
           mock.setAttribute("style", "");
           mock.classList.toggle("pv-light", LIGHT_BASES.indexOf(theme.base) >= 0);
           Object.keys(overrides).forEach(function (key) {
@@ -759,6 +775,17 @@
             if (/[;{}<>\\]/.test(value)) return;
             mock.style.setProperty(key, value);
           });
+          /* The client's rules for its panels: a flat color gets a touch of the
+             accent and a gradient is left alone, and the channel tree and member
+             list are see-through unless the theme file itself colors them. */
+          function washed(name, angle) {
+            return /gradient\(/.test(overrides[name] || "")
+              ? "var(" + name + ")"
+              : "linear-gradient(" + angle + ", color-mix(in srgb, var(--rail-accent) var(--panel-wash), var(" + name + ")), var(" + name + "))";
+          }
+          mock.style.setProperty("--pv-topic", washed("--topic-bg", "90deg"));
+          if (own["--sidebar-bg"]) mock.style.setProperty("--pv-tree", washed("--sidebar-bg", "180deg"));
+          if (own["--roster-bg"]) mock.style.setProperty("--pv-roster", washed("--roster-bg", "180deg"));
           applyDecor(mock, overrides);
         }
 
@@ -855,7 +882,7 @@
 
         function paintCard(card) {
           loadTheme(card.theme).then(function (doc) {
-            paint(card.mock, card.theme, tokensOf(card.theme, doc, true));
+            paint(card.mock, card.theme, tokensOf(card.theme, doc, true), doc.overrides || {});
             fillSwatches(card.swatches, tokensOf(card.theme, doc), 8);
             card.thumb.classList.add("loaded");
           }).catch(function () {});
@@ -973,16 +1000,29 @@
         var previewSub = document.getElementById("pv-sub");
         var previewPalette = document.getElementById("pv-palette");
         var previewRoot = newMock();
-        previewPalette.parentNode.insertBefore(previewRoot, previewPalette);
+        var previewStage = document.createElement("div");
+        previewStage.appendChild(previewRoot);
+        previewPalette.parentNode.insertBefore(previewStage, previewPalette);
+
+        /* Narrower than the mock is laid out for, the whole mock shrinks, as it
+           does on a card, rather than being cut off. */
+        function fitPreview() {
+          var room = previewPalette.clientWidth;
+          var narrow = room > 0 && room < MOCK_WIDTH;
+          previewStage.style.width = narrow ? MOCK_WIDTH + "px" : "";
+          previewStage.style.zoom = narrow ? String(room / MOCK_WIDTH) : "";
+        }
+        window.addEventListener("resize", fitPreview);
 
         function openPreview(theme) {
           loadTheme(theme)
             .then(function (doc) {
               previewTitle.textContent = doc.name || theme.name;
               previewSub.textContent = "Submitted by " + theme.author;
-              paint(previewRoot, theme, tokensOf(theme, doc, true));
+              paint(previewRoot, theme, tokensOf(theme, doc, true), doc.overrides || {});
               fillSwatches(previewPalette, tokensOf(theme, doc), 20, "pv-swatch");
               if (typeof previewDialog.showModal === "function") previewDialog.showModal();
+              fitPreview();
             })
             .catch(function () {
               previewTitle.textContent = "Preview unavailable";
@@ -990,6 +1030,7 @@
               previewPalette.textContent = "";
               previewRoot.setAttribute("style", "");
               if (typeof previewDialog.showModal === "function") previewDialog.showModal();
+              fitPreview();
             });
         }
         previewDialog.addEventListener("click", function (event) {
